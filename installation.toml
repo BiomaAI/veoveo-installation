@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Your Computer's connections no longer fail with "EACCES: Was there a typo in the url or port?" when an address they reuse has just expired; Rust 1.100.0, PostgreSQL 19.0, n8n 2.48.7, OpenCode 2.3.2, Lore 0.14 and the Hub command line on rmcp 3.11 stay.
-OpenCode reuses an address it looked up for 30 seconds, and the Computer's network supervisor refused a new connection to it once its own mapping of that address had expired, so an agent's Hub call could fail now and then. The supervisor now looks the name up again and connects. Your files, sessions and n8n data are unchanged."""
+In your n8n, the Veoveo Tool node reads a resource by its address and waits as long as you ask for a tool, a model's run included; Rust 1.100.0, PostgreSQL 19.0, n8n 2.48.7, OpenCode 2.3.2, Lore 0.14 and the Hub command line on rmcp 3.11 stay.
+Choose Read a Resource and give an address such as artifact://artifacts/{id} to get its content, or set Wait on a call so a long Task such as media__run finishes inside the workflow. Your team's runners now call every Veoveo server a workflow should, as you, but never delete, share publicly or administer. Your files, sessions and n8n data are unchanged."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
