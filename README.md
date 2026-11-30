@@ -29,7 +29,7 @@ template's Mac and Docker development fixtures stay in the template.
 [component-lock.json](component-lock.json) records each component's source revision
 and each image's digest, in core's component-lock format. The digests were read from
 the running cluster's Pods, their image volumes and the gateway's Helm values on
-2026-10-25 (UTC); the revisions come from the cluster's image build record. The
+2026-11-30 (UTC); the revisions come from the cluster's image build record. The
 revisions the format cannot hold, of OpenShell, Lore and OpenCode, are in
 [openshell/bioma/](openshell/bioma/README.md#deployed-revisions).
 
