@@ -4,7 +4,7 @@
     {
       "name": "veoveo-hub",
       "repository": "https://github.com/VeoveoAI/veoveo-hub",
-      "revision": "49d53d6b3d56344cc77eeca55b3cfa08c734651e"
+      "revision": "c98d7e82d22951b53bbf699c5c06b1fa7632c58a"
     },
     {
       "name": "veoveo-hub-sdk",
@@ -19,17 +19,17 @@
     {
       "name": "veoveo-mcp-artifact",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-artifact",
-      "revision": "3f264d0aad2cdde70065ec2dcb3b8b51720d9ad2"
+      "revision": "71f6b56885a9082b7b4ff1dc71d07b82b2554fd8"
     },
     {
       "name": "veoveo-mcp-media",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-media",
-      "revision": "100e6ff566fa9a97f3c85802ae1733d147bb05b9"
+      "revision": "5d2169a80957824f07f52f8e9bdf912f94e434e4"
     },
     {
       "name": "veoveo-mcp-embedding",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-embedding",
-      "revision": "caeb77ba00b3c863597565c03c8e96bef6cbbab6"
+      "revision": "d26f01e70cdfc1f10fb6ea2ac5f3f68f8c0ea41f"
     },
     {
       "name": "veoveo-mcp-n8n",
@@ -48,17 +48,17 @@
     }
   ],
   "images": {
-    "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:104777ccc1d8b4ba21cc91cecb93a8f2f5475a8af945b7662f31a86ee151db85",
+    "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:cc92bf8abf1eaac6a6e8ff31366c807454ca7a4217e6e6f49ef56ad1b4b805c7",
     "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:5d7e3825bf15b6f147d026f8ad7c6604457fd762ecae6251f3d2d195b1eb0c98",
     "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:c09d0e8ee0d10f99e293770d1808e4fac706f6842e69042062a4507483a635ab",
-    "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:2e211cde7022bc1ade2086952d299f7e1bc8b10fea0e6fc5019e384cb0bcaf35",
+    "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:c9cab06a6a01d327fe9113c8a27091f4272e4f77de18711ab629f00c59456f1b",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
-    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:67e7b9d8ae0429511f95d50293870d86740bf8777068a06ef865a45533e8f5f6",
+    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:fd7fc427233e315771a8f05634d1d0a19713c558173d78e47337b8d5be53ee1d",
     "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:86a0cd9ed9a55a0a855eb7d67158d8a7bb1e67259c89f215ceb4610a5a08eaca",
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:4a4a99b001d3e52655680ff121c1b3821de2665c45b416ea56d2163b6daf9901",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:4a4a99b001d3e52655680ff121c1b3821de2665c45b416ea56d2163b6daf9901",
-    "media": "registry.veoveo-system.svc.cluster.local:5000/veoveo/media@sha256:fa43b70b0b42b26323603fb4f283fd3f316d5c4c10891b9abd1df912232bb331",
+    "media": "registry.veoveo-system.svc.cluster.local:5000/veoveo/media@sha256:c9533f753325a0e62036de66aae3c2e839fb4ac64353cfb4698b72d19ff0892c",
     "openshell-gateway": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:0cce71a56f54fb70ca8703df6b9e0f03bd4219b1e1380d28f1d086e5b42ddc66",
     "openshell-sandbox": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:e7d1cbfc1d0ffb4af0d5f3525620c8270bb5ad8faf63bde1930679f71b66b85f",
     "openshell-supervisor": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:53dcf9f8d4541c718e57c8d54524d76b252c333cb239699c5b0575ded5942d50",
