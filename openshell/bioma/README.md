@@ -88,10 +88,9 @@ example principals.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` describes the mounted
-  Lore client's scoped repository-ID discovery correction; `factory-v1` carries
-  none. The Computer image and all other component selections stay at their
-  existing immutable identities.
+- `computer-v1`'s `release_note` in `installation.toml` describes the n8n 3.4.4
+  Computer update; `factory-v1` carries none. The Computer includes OpenCode 2.4.4
+  and the mounted Hub command-line client built with rmcp 3.12.1.
 
 ## Not yet deployed
 
@@ -132,7 +131,7 @@ other repository, so these provenances are here:
 | `lore` | Lore 0.15.0, source `f8f4e2bd6dc9c1e4985bf51361a763bcab209d71`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658`; explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `lore-server` | Lore 0.15.0, source `f8f4e2bd6dc9c1e4985bf51361a763bcab209d71`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658`; explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `b6207c85336803adda92682d4d196effbdaef41f` (`computer/Dockerfile`) over factory `01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `7bb430beb8552bd8f5013253cebf24aac197ae718d90ef5f57def9017287f8ec`, built from veoveo-mcp-n8n `ea413982d68af6cc1e183f85e86d43d1472c98c1` (n8n 2.50.6 on Node.js 26.13.1, fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`). Full Computer manifest: `sha256:61e466583ea0dfc079ee1c7e6da294306e6e51c0c111ddeb4d71354e083f275a` |
+| `computer` | The installation at `22804f504eecccddda7a251741b1bc80b5f3450b` (`computer/Dockerfile`) over factory `01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `60c43557cd2757494324cede467562af2c7317e5394d1d26b86422e9e03afe9b`, built from veoveo-mcp-n8n `82fc9bac978876cbd081ef1cef951de366df9356` (n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, fork `4132d3daa20fd7a5abf73d33058b793f56e8b45b`). Full Computer manifest: `sha256:f4d71449efd7a64bf182bf945c698967acf3d5d920f25fcb4ec2e28cd6de7a6e` |
 | `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
 | `hub-sdk-cli` | The SDK at `c4e6bb5bd6c76c7dc0d61712d45756051ecb643c`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`; ELF SHA-256 `b54a44616cce0d9afe908200b6e041e3eaf7b94e762fb356171f287153ec2b39`, image manifest `sha256:f6ff3bf71523c6ea2fe90ad0e60877ac0bf8319f8cd8e9c1f0a126f80db5239b`. This mounts the new CLI without selecting a new Hub image |
@@ -205,14 +204,10 @@ The native OpenShell chart explicitly selects image repositories
 existing registry prefix ending in `/veoveo`. These installation-owned names
 match the immutable locked images rather than the upstream chart defaults.
 
-## n8n 3.4.4 Computer recipe
+## n8n 3.4.4 Computer
 
-The Computer recipe selects the native `n8n-computer` layer at
-`sha256:60c43557cd2757494324cede467562af2c7317e5394d1d26b86422e9e03afe9b`,
-from `veoveo-mcp-n8n` source `82fc9bac978876cbd081ef1cef951de366df9356`.
-It carries n8n 3.4.4 from fork source
-`4132d3daa20fd7a5abf73d33058b793f56e8b45b`, Node 26.13.1 and npm 11.21.3.
-The native Debian executable and self-contained npm tree use the existing
-Computer export paths. The factory, OpenCode package and mounted Hub CLI inputs
-stay as selected above. The full `computer` image selection is a separate built
-image; this recipe selection does not substitute an unmeasured full image digest.
+The measured full Computer above uses the native DHI Node executable and the
+self-contained npm tree from its n8n layer, exported at the existing Computer
+paths. The recipe preserves the factory, OpenCode package and mounted Hub CLI
+inputs. Its n8n uses the private writable SQLite temporary directory during native
+migrations; filesystem storage renaming follows n8n's own 3.x startup behavior.

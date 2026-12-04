@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-This release corrects repository-ID discovery in the mounted Lore 0.15.0 client for separately scoped repository access.
-Your Computer includes OpenCode 2.4.4, n8n 2.50.6 with private SQLite temporary storage, and the Hub command-line client built with rmcp 3.12.1."""
+Your Computer updates n8n to 3.4.4.
+It includes Node.js 26.13.1, npm 11.21.3, OpenCode 2.4.4 and the Hub command-line client built with rmcp 3.12.1. n8n uses private SQLite temporary storage."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
