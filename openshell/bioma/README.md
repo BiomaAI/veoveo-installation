@@ -171,8 +171,10 @@ installed.
 
 The installer client source follows the template's Hub SDK and CLI-library pin
 `c4e6bb5bd6c76c7dc0d61712d45756051ecb643c` (rmcp 3.12.1). This changes the
-operator binary's dependency graph only; deployed image selections and the direct
-OpenShell client pin remain unchanged.
+operator binary's Hub dependency graph. The installer also adopts the matching
+OpenShell SDK, policy and provider-profile source at `e2ec99ebfee05d711f115d6a2f58fde620bcfbe8`
+for the coordinated native release. These source changes select no deployed image;
+that release's digests remain qualification inputs.
 
 ## Native verified skill configuration
 

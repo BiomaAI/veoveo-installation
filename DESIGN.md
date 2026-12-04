@@ -379,6 +379,15 @@ owns: the Computer, Lore, and contracts or host behavior that span servers. A se
 tools are taught by that server's own skills, which reach the agent through discovery,
 so these name no server, server tool or server skill.
 
+The immutable Computer configuration opts into OpenCode's native verified MCP
+skills with `experimental.mcp_skills`. Its per-server `skills.approved` policy
+accepts an exact SKILL.md URI or a trailing-slash URI prefix. The Hub server's
+`skill://` prefix approves only skills confirmed by that configured server; it
+does not approve another server serving the same URI. Unapproved sources require
+an explicit version-bound load decision and per-command approval while their
+content remains in model-visible history. Native size/digest verification and
+ordinary tool permissions apply to approved and unapproved sources alike.
+
 OpenCode's configuration ([opencode.json](computer/opencode.json)) selects
 `deepinfra/XiaomiMiMo/MiMo-V2.6-Pro` by default and offers DeepInfra's models and four of
 Anthropic's, Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.1, the two vendors whose
@@ -477,6 +486,13 @@ The installer uses the pinned Hub SDK and its CLI library for the operator's bro
 sign-in and stored grant. Its Cargo lock records that client dependency separately
 from deployed component images. Updating that dependency selects no Computer, CLI
 image or OpenShell release; those remain explicit installation inputs.
+
+The installer pins OpenShell's SDK, policy and provider-profile crates together.
+Plans use the native policy/profile canonical forms and native gateway objects;
+there is no separate profile codec. A source adoption is qualified with its matching
+gateway release before substrate apply. The operator's Helm chart source is a
+detached checkout of that qualified revision; its Git commit/tree and the rendered
+routing setting are release evidence, without exposing private values.
 
 Its inputs are this repository (the lock, manifests, Helm values, policies, provider
 profiles, templates and Hub's seed) and the operator's private directory of
