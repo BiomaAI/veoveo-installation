@@ -158,3 +158,14 @@ Docker Lore configuration, the Docker variants of the Computer files, and the
 Docker-era `openshell/` documents. Time's registration profile,
 `openshell/providers/time-registration.yaml`, is left out too, because Time is not
 installed.
+
+## Native verified skill configuration
+
+The next qualified OpenCode Computer build enables the native
+`experimental.mcp_skills` flag in immutable `/etc/computer/opencode.json`. The
+existing Hub-only `skills.approved = ["skill://"]` policy remains scoped to that
+configured server; it gives no approval to another server. Native verification,
+version-bound source approval and unapproved-source per-command gates remain
+active. This configuration source update is held for the qualified OpenCode
+2.4.4 build, independently of the n8n-only Computer rollout. It does not change
+this record's deployed component identities.
