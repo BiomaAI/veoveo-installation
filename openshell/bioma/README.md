@@ -204,3 +204,15 @@ The native OpenShell chart explicitly selects image repositories
 `openshell/gateway`, `openshell/supervisor` and `openshell/sandbox` under the
 existing registry prefix ending in `/veoveo`. These installation-owned names
 match the immutable locked images rather than the upstream chart defaults.
+
+## n8n 3.4.4 Computer recipe
+
+The Computer recipe selects the native `n8n-computer` layer at
+`sha256:60c43557cd2757494324cede467562af2c7317e5394d1d26b86422e9e03afe9b`,
+from `veoveo-mcp-n8n` source `82fc9bac978876cbd081ef1cef951de366df9356`.
+It carries n8n 3.4.4 from fork source
+`4132d3daa20fd7a5abf73d33058b793f56e8b45b`, Node 26.13.1 and npm 11.21.3.
+The native Debian executable and self-contained npm tree use the existing
+Computer export paths. The factory, OpenCode package and mounted Hub CLI inputs
+stay as selected above. The full `computer` image selection is a separate built
+image; this recipe selection does not substitute an unmeasured full image digest.
