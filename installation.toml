@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-OpenCode is updated to 2.4.4 with native verified MCP skills enabled for this Computer.
-Hub-approved skill sources keep their scoped approval; other sources require approval, and unapproved-source commands remain gated. The Hub command-line client is updated with the qualified SDK and rmcp 3.12.1. The model configuration, workspace, n8n 2.50.6 and OpenShell versions are unchanged."""
+Personal n8n uses a private writable directory for SQLite temporary files during startup and native database migrations.
+OpenCode 2.4.4, native verified skills, your model configuration, n8n 2.50.6 and the qualified Hub command-line client remain selected."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"

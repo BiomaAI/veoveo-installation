@@ -121,7 +121,7 @@ other repository, so these provenances are here:
 | `lore` | Lore `344647cd44356a47ebb3409061796a1116951c54`, upstream v0.14.0 with the fork's changes, built on Rust 1.100.0 with the template's Lore Dockerfile, published as `veoveo/lore:344647cd`. Hub, the factory sandboxes and the Computer run this digest |
 | `lore-server` | The same image as `lore`, Lore `344647cd44356a47ebb3409061796a1116951c54`, which serves its HTTP port over TLS and answers a Range on a file's content. Only the Lore server runs it under this name |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `19d21295b826de73cb755e5c819f7bb2d1044754` (`computer/Dockerfile`) over the existing `factory` image (Rust 1.100.0), with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (upstream v2.4.4) and native verified MCP skills enabled. The `n8n-computer` layer remains `47b6ef009a9c0494853143bfdb098fe56142677e358f8044323ecaad02424c36`, built from veoveo-mcp-n8n `fa975f8d7619542f2c391d4323f92c045df26a96` (n8n 2.50.6 on Node.js 26.13.1, n8n fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`). The selected full Computer manifest is `sha256:c294cc94ebfcc52beb354528e2725ecc3ab30329af273a885bdb94d7cc55457b` |
+| `computer` | The installation at `b6207c85336803adda92682d4d196effbdaef41f` (`computer/Dockerfile`) over factory `01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `7bb430beb8552bd8f5013253cebf24aac197ae718d90ef5f57def9017287f8ec`, built from veoveo-mcp-n8n `ea413982d68af6cc1e183f85e86d43d1472c98c1` (n8n 2.50.6 on Node.js 26.13.1, fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`). Full Computer manifest: `sha256:61e466583ea0dfc079ee1c7e6da294306e6e51c0c111ddeb4d71354e083f275a` |
 | `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
 | `hub-sdk-cli` | The SDK at `c4e6bb5bd6c76c7dc0d61712d45756051ecb643c`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`; ELF SHA-256 `b54a44616cce0d9afe908200b6e041e3eaf7b94e762fb356171f287153ec2b39`, image manifest `sha256:f6ff3bf71523c6ea2fe90ad0e60877ac0bf8319f8cd8e9c1f0a126f80db5239b`. This mounts the new CLI without selecting a new Hub image |
@@ -169,3 +169,11 @@ version-bound source approval and unapproved-source per-command gates remain
 active. This Computer selection preserves the existing n8n, factory and
 OpenShell images. The separate SDK CLI image selection updates its mounted
 client; Hub's image is unchanged for caller interoperability qualification.
+
+## Personal SQLite startup
+
+The selected n8n wrapper prepares a mode 0700 `sqlite-tmp` directory under its
+private user folder before invoking n8n and supplies SQLite's native
+`SQLITE_TMPDIR`. Workflow file-access restrictions retain their separate folder;
+no filesystem policy grant or native migration is replaced. The final Computer
+is built from the exact source and binary inputs recorded above.
