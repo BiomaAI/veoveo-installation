@@ -131,10 +131,10 @@ other repository, so these provenances are here:
 | `lore` | Lore `344647cd44356a47ebb3409061796a1116951c54`, upstream v0.14.0 with the fork's changes, built on Rust 1.100.0 with the template's Lore Dockerfile, published as `veoveo/lore:344647cd`. Hub, the factory sandboxes and the Computer run this digest |
 | `lore-server` | The same image as `lore`, Lore `344647cd44356a47ebb3409061796a1116951c54`, which serves its HTTP port over TLS and answers a Range on a file's content. Only the Lore server runs it under this name |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `a8a09b92c6370d9e335673b920d5a4d2d60b18d3` (`computer/Dockerfile`) over the existing `factory` image (Rust 1.100.0), with the existing OpenCode `7d839dc296d287c42291674867076600a02b695f` binary (upstream v2.3.2, SHA-256 `ec56e70e68d986893b8d6b8281f46396c08510fe77fda306764e94f366eeedb6`) and the `n8n-computer` image built from veoveo-mcp-n8n `fa975f8d7619542f2c391d4323f92c045df26a96` (n8n 2.50.6 on Node.js 26.13.1, n8n fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`) |
+| `computer` | The installation at `19d21295b826de73cb755e5c819f7bb2d1044754` (`computer/Dockerfile`) over the existing `factory` image (Rust 1.100.0), with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (upstream v2.4.4) and native verified MCP skills enabled. The `n8n-computer` layer remains `47b6ef009a9c0494853143bfdb098fe56142677e358f8044323ecaad02424c36`, built from veoveo-mcp-n8n `fa975f8d7619542f2c391d4323f92c045df26a96` (n8n 2.50.6 on Node.js 26.13.1, n8n fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`). The selected full Computer manifest is `sha256:c294cc94ebfcc52beb354528e2725ecc3ab30329af273a885bdb94d7cc55457b` |
 | `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
-| `hub-sdk-cli` | The SDK at `82e0de1`, on rmcp 3.11.0 and Rust 1.100.0, target `cli` |
+| `hub-sdk-cli` | The SDK at `c4e6bb5bd6c76c7dc0d61712d45756051ecb643c`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`; ELF SHA-256 `b54a44616cce0d9afe908200b6e041e3eaf7b94e762fb356171f287153ec2b39`, image manifest `sha256:f6ff3bf71523c6ea2fe90ad0e60877ac0bf8319f8cd8e9c1f0a126f80db5239b`. This mounts the new CLI without selecting a new Hub image |
 
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
 revision is the template's main that these files last took, and the images above name
@@ -178,11 +178,11 @@ that release's digests remain qualification inputs.
 
 ## Native verified skill configuration
 
-The next qualified OpenCode Computer build enables the native
+The selected OpenCode 2.4.4 Computer build enables the native
 `experimental.mcp_skills` flag in immutable `/etc/computer/opencode.json`. The
 existing Hub-only `skills.approved = ["skill://"]` policy remains scoped to that
 configured server; it gives no approval to another server. Native verification,
 version-bound source approval and unapproved-source per-command gates remain
-active. This configuration source update is held for the qualified OpenCode
-2.4.4 build, independently of the n8n-only Computer rollout. It does not change
-this record's deployed component identities.
+active. This Computer selection preserves the existing n8n, factory and
+OpenShell images. The separate SDK CLI image selection updates its mounted
+client; Hub's image is unchanged for caller interoperability qualification.
