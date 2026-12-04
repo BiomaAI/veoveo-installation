@@ -200,6 +200,19 @@ images or factories.
 
 ## Policies And Providers
 
+The installation explicitly enables native gateway service routing through
+`openshell.gateway.enable_gateway_service_routing=true`; OpenShell's default
+remains independent. This selects the existing authenticated native service
+routes used by the platform, without bypassing workspace/service admission,
+network policy, TLS or credential constraints.
+
+Mac Docker Computer fixtures set native `persist_workspace=true` in the trusted
+gateway driver's configuration, rather than a per-template storage flag. The
+matching negotiated Docker compute extension attests persistent same-ID storage
+for stop/resume and native image update. It does not promise home adoption by a
+new sandbox ID. Kubernetes retains its native automatic private `/sandbox` PVC
+and its supported same-owner retained-PVC replacement lifecycle.
+
 Trusted server configuration lives in operator-populated, admitted, workspace-local
 PVCs mounted read-only outside `/sandbox`. No caller Secret/ConfigMap/hostPath or
 protected `/run` bypass is introduced. Computer `/sandbox` uses native automatic
@@ -366,6 +379,15 @@ owns: the Computer, Lore, and contracts or host behavior that span servers. A se
 tools are taught by that server's own skills, which reach the agent through discovery,
 so these name no server, server tool or server skill.
 
+The immutable Computer configuration opts into OpenCode's native verified MCP
+skills with `experimental.mcp_skills`. Its per-server `skills.approved` policy
+accepts an exact SKILL.md URI or a trailing-slash URI prefix. The Hub server's
+`skill://` prefix approves only skills confirmed by that configured server; it
+does not approve another server serving the same URI. Unapproved sources require
+an explicit version-bound load decision and per-command approval while their
+content remains in model-visible history. Native size/digest verification and
+ordinary tool permissions apply to approved and unapproved sources alike.
+
 OpenCode's configuration ([opencode.json](computer/opencode.json)) selects
 `deepinfra/XiaomiMiMo/MiMo-V2.6-Pro` by default and offers DeepInfra's models and four of
 Anthropic's, Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.1, the two vendors whose
@@ -459,6 +481,20 @@ VictoriaLogs, the registry and BuildKit), OpenShell, the Lore server, Hub, the
 platform servers while they run as installation sandboxes, the provider profiles and
 the Computer and factory templates. K3s comes first, from K3s's own installer.
 Everything built on the platform is deployed by the factory, never by the installer.
+
+The installer uses the pinned Hub SDK and its CLI library for the operator's browser
+sign-in and stored grant. Its Cargo lock records that client dependency separately
+from deployed component images. Updating that dependency selects no Computer, CLI
+image or OpenShell release; those remain explicit installation inputs.
+
+The installer pins OpenShell's SDK, policy and provider-profile crates together.
+Plans use the native policy/profile canonical forms and native gateway objects;
+there is no separate profile codec. A source adoption is qualified with its matching
+gateway release before substrate apply. The operator's Helm chart source is a
+detached checkout of that qualified revision; its Git commit/tree and the rendered
+routing setting are release evidence, without exposing private values. Native service exposure retains the
+HTTP/1.1 loopback default by leaving the backend HTTP version unspecified;
+this client adoption does not opt existing services into HTTP/2.
 
 Its inputs are this repository (the lock, manifests, Helm values, policies, provider
 profiles, templates and Hub's seed) and the operator's private directory of

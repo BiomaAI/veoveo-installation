@@ -15,11 +15,11 @@ clap = { version = "4.6.6", features = ["derive", "env"] }
 futures = "0.3.34"
 k8s-openapi = { version = "0.28", default-features = false, features = ["latest"] }
 kube = { version = "4.2", default-features = false, features = ["client", "rustls-tls", "ring"] }
-# OpenShell's own client, policy and profile crates, at the revision the installation's
-# gateway runs, so plan reads every profile field the gateway serves.
-openshell-policy = { git = "https://github.com/VeoveoAI/OpenShell", rev = "5f630f42ccf26336419a90ce01cccba40dfbf6c1", version = "0.0.0" }
-openshell-providers = { git = "https://github.com/VeoveoAI/OpenShell", rev = "5f630f42ccf26336419a90ce01cccba40dfbf6c1", version = "0.0.0" }
-openshell-sdk = { git = "https://github.com/VeoveoAI/OpenShell", rev = "5f630f42ccf26336419a90ce01cccba40dfbf6c1", version = "0.0.0" }
+# OpenShell's native client, policy and profile crates share the reviewed protocol
+# revision; the coordinated gateway release is qualified before substrate apply.
+openshell-policy = { git = "https://github.com/VeoveoAI/OpenShell", rev = "ec198dbab74488bc010870a0240fba42c56c2994", version = "0.0.0" }
+openshell-providers = { git = "https://github.com/VeoveoAI/OpenShell", rev = "ec198dbab74488bc010870a0240fba42c56c2994", version = "0.0.0" }
+openshell-sdk = { git = "https://github.com/VeoveoAI/OpenShell", rev = "ec198dbab74488bc010870a0240fba42c56c2994", version = "0.0.0" }
 prost-types = "=0.14.4"
 ring = "0.17.14"
 reqwest = { version = "=0.13.5", default-features = false, features = ["form", "json", "rustls-no-provider"] }
@@ -32,16 +32,16 @@ similar = "2.7"
 tokio = { version = "1.53.1", features = ["macros", "process", "rt-multi-thread", "time", "fs"] }
 toml = "1.1"
 tonic = "=0.14.6"
-url = "=2.5.8"
+url = "=2.5.9"
 uuid = { version = "1.25.0", features = ["v4"] }
 # The component lock, read with core's installation contract.
-veoveo-installation-contract = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "9be8fac678163aae5cc76b87987282f739d5c2bc" }
+veoveo-installation-contract = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
 # The Hub SDK's browser sign-in and stored grant, at the SDK revision the lock pins, and
 # the core types it names.
-veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "18a6e8c5f8a69ca57a6e12f8b752203574efa231", default-features = false, features = ["client"] }
-veoveo-hub-sdk-cli = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "18a6e8c5f8a69ca57a6e12f8b752203574efa231" }
-veoveo-skills = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "9be8fac678163aae5cc76b87987282f739d5c2bc", features = ["load"] }
-veoveo-types = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "9be8fac678163aae5cc76b87987282f739d5c2bc" }
+veoveo-hub-sdk = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "c4e6bb5bd6c76c7dc0d61712d45756051ecb643c", default-features = false, features = ["client"] }
+veoveo-hub-sdk-cli = { git = "https://github.com/VeoveoAI/veoveo-hub-sdk", rev = "c4e6bb5bd6c76c7dc0d61712d45756051ecb643c" }
+veoveo-skills = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97", features = ["load"] }
+veoveo-types = { git = "https://github.com/VeoveoAI/veoveo-core", rev = "d8b0e6fc857649b2c2dba081fce08946a33b6d97" }
 
 [dev-dependencies]
 pretty_assertions = "1.4"

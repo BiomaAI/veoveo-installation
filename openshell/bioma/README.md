@@ -106,6 +106,16 @@ every other Lore request works. The `openshell` step needs the chart's checkout 
 OpenShell `ebd6a1c` (identical to `c80bda201` there), which reads `service.clusterIP`; the declared address is the
 Service's own, so the upgrade changes no live address.
 
+## Native gateway configuration
+
+The Kubernetes values explicitly select native gateway service routing for the
+platform's existing authenticated service routes. OpenShell's independent
+default stays off. Computer `/sandbox` remains an automatic private per-sandbox
+PVC; no fixed shared claim or change to retained-home ownership is introduced.
+The Mac fixture instructions use trusted native Docker `persist_workspace`
+configuration for same-ID lifecycle only. These configuration selections do not
+change the deployed revision/image evidence below.
+
 ## Deployed revisions
 
 [component-lock.json](../../component-lock.json) names each Veoveo component's revision
@@ -158,6 +168,13 @@ Docker Lore configuration, the Docker variants of the Computer files, and the
 Docker-era `openshell/` documents. Time's registration profile,
 `openshell/providers/time-registration.yaml`, is left out too, because Time is not
 installed.
+
+The installer client source follows the template's Hub SDK and CLI-library pin
+`c4e6bb5bd6c76c7dc0d61712d45756051ecb643c` (rmcp 3.12.1). This changes the
+operator binary's Hub dependency graph. The installer also adopts the matching
+OpenShell SDK, policy and provider-profile source at `e2ec99ebfee05d711f115d6a2f58fde620bcfbe8`
+for the coordinated native release. These source changes select no deployed image;
+that release's digests remain qualification inputs.
 
 ## Native verified skill configuration
 
