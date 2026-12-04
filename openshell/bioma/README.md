@@ -125,11 +125,11 @@ other repository, so these provenances are here:
 
 | Image | Built from |
 |---|---|
-| `openshell-gateway` | OpenShell `5f630f42ccf26336419a90ce01cccba40dfbf6c1`: upstream v0.1.9 with the fork's changes, among them strict credential binding and HTTP/2 upstream only when the upstream selects it |
-| `openshell-supervisor` | OpenShell `38628d8a83022c3f8382b0875ce8aa0bae44d3dd`: `5f630f42` with upstream's `4b433e6e3` backported, which refreshes an expired policy DNS mapping through the trusted resolver when a new connection uses it, instead of refusing the connection. A sandbox takes the supervisor when it is next created: a factory instance at a push that changes its image, policy or providers, a Computer at its restart |
-| `openshell-sandbox` | OpenShell `5f630f42ccf26336419a90ce01cccba40dfbf6c1` |
-| `lore` | Lore `344647cd44356a47ebb3409061796a1116951c54`, upstream v0.14.0 with the fork's changes, built on Rust 1.100.0 with the template's Lore Dockerfile, published as `veoveo/lore:344647cd`. Hub, the factory sandboxes and the Computer run this digest |
-| `lore-server` | The same image as `lore`, Lore `344647cd44356a47ebb3409061796a1116951c54`, which serves its HTTP port over TLS and answers a Range on a file's content. Only the Lore server runs it under this name |
+| `openshell-gateway` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:d7b773c1b6557e5608da56730b6c7dffa2e3dc76869f30ead408464fadfdcb95` |
+| `openshell-supervisor` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:4c3f1d2a27a51cbab00ce902f57765151b23ceac314dd6c1a32a7dd8cff54c77` |
+| `openshell-sandbox` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:8930286210f1c4c899ea2f050e00db02072d033f7167f5abc8865eb6413ca821` |
+| `lore` | Lore 0.15.0, source `9886f409ba785f7d22d9388348410c59a1a2c295`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:270631ef2da717140650d26015769e3fdb9ac7b14e1d76e6cc3564e285640419` |
+| `lore-server` | Lore 0.15.0, source `9886f409ba785f7d22d9388348410c59a1a2c295`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:270631ef2da717140650d26015769e3fdb9ac7b14e1d76e6cc3564e285640419` |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
 | `computer` | The installation at `b6207c85336803adda92682d4d196effbdaef41f` (`computer/Dockerfile`) over factory `01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `7bb430beb8552bd8f5013253cebf24aac197ae718d90ef5f57def9017287f8ec`, built from veoveo-mcp-n8n `ea413982d68af6cc1e183f85e86d43d1472c98c1` (n8n 2.50.6 on Node.js 26.13.1, fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`). Full Computer manifest: `sha256:61e466583ea0dfc079ee1c7e6da294306e6e51c0c111ddeb4d71354e083f275a` |
 | `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
@@ -194,3 +194,7 @@ private user folder before invoking n8n and supplies SQLite's native
 `SQLITE_TMPDIR`. Workflow file-access restrictions retain their separate folder;
 no filesystem policy grant or native migration is replaced. The final Computer
 is built from the exact source and binary inputs recorded above.
+
+## Coordinated native substrate selection
+
+Hub image `registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:5b21b37dfe26ea6a1f45be47c67c707dcf4488352e7a1350151a4bc13a74ec93` is built from `890a9e6bd1b80b21a48c94ba4649ce64d84f6b19`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is `ec198dbab74488bc010870a0240fba42c56c2994`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.

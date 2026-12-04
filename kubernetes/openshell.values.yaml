@@ -1,16 +1,7 @@
-# The chart comes from the maintained OpenShell revision
-# ebd6a1c3d5ae0bb440f680a10f4457a9317f2f65, one commit on ab37a698cfd03cdfb2559af7fd4263075233a48a, which merges
-# upstream main into the fork and adds request-scoped provider credential refresh.
-# The gateway is built from ebd6a1c, which refreshes a credential on the last sweep
-# before its refresh time; the supervisor and sandbox runtime are built from
-# ab37a698c. The chart is identical at both. The three images are
-# published to the installation's local registry as
-# veoveo/openshell/{gateway,supervisor,sandbox}. The node pulls them through its
-# registries.yaml entry; no image-pull Secret is used.
-# The three digests come from component-lock.json, which veoveo-installer fills in;
-# the chart composes each image from the registry below and its default repository,
-# which must be the lock entry's, as plan checks. The issuer, audience and role claims
-# are Bioma's public Entra identifiers.
+# OpenShell gateway, supervisor, sandbox runtime, operator CLI and chart use
+# the qualified native source e7326bd05028427eef69758358b3cbb8ce9906da.
+# Component-lock supplies the three immutable image digests; the operator's
+# private helm.openshell.source selects its detached chart checkout.
 fullnameOverride: openshell
 replicaCount: 1
 # The gateway Service's cluster IP, which lore.yaml's host alias names too, so that Lore

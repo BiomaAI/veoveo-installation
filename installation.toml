@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Personal n8n uses a private writable directory for SQLite temporary files during startup and native database migrations.
-OpenCode 2.4.4, native verified skills, your model configuration, n8n 2.50.6 and the qualified Hub command-line client remain selected."""
+This release updates the mounted Lore client to Lore 0.15.0 and the sandbox gateway and runtime to the Veoveo build of OpenShell 0.1.11.
+Your Computer includes OpenCode 2.4.4, n8n 2.50.6 with private SQLite temporary storage, and the Hub command-line client built with rmcp 3.12.1."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
