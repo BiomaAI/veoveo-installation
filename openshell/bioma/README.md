@@ -158,3 +158,8 @@ Docker Lore configuration, the Docker variants of the Computer files, and the
 Docker-era `openshell/` documents. Time's registration profile,
 `openshell/providers/time-registration.yaml`, is left out too, because Time is not
 installed.
+
+The installer client source follows the template's Hub SDK and CLI-library pin
+`c4e6bb5bd6c76c7dc0d61712d45756051ecb643c` (rmcp 3.12.1). This changes the
+operator binary's dependency graph only; deployed image selections and the direct
+OpenShell client pin remain unchanged.
