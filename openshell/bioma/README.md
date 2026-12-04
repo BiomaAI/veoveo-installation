@@ -198,3 +198,8 @@ is built from the exact source and binary inputs recorded above.
 ## Coordinated native substrate selection
 
 Hub image `registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:5b21b37dfe26ea6a1f45be47c67c707dcf4488352e7a1350151a4bc13a74ec93` is built from `890a9e6bd1b80b21a48c94ba4649ce64d84f6b19`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is `ec198dbab74488bc010870a0240fba42c56c2994`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
+
+The native OpenShell chart explicitly selects image repositories
+`openshell/gateway`, `openshell/supervisor` and `openshell/sandbox` under the
+existing registry prefix ending in `/veoveo`. These installation-owned names
+match the immutable locked images rather than the upstream chart defaults.

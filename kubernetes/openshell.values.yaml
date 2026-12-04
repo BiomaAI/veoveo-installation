@@ -1,5 +1,6 @@
 # OpenShell gateway, supervisor, sandbox runtime, operator CLI and chart use
 # the qualified native source e7326bd05028427eef69758358b3cbb8ce9906da.
+# Explicit image repositories select the installation's existing registry layout.
 # Component-lock supplies the three immutable image digests; the operator's
 # private helm.openshell.source selects its detached chart checkout.
 fullnameOverride: openshell
@@ -16,9 +17,11 @@ global:
     registry: registry.veoveo-system.svc.cluster.local:5000/veoveo
 gateway:
   image:
+    repository: openshell/gateway
     digest: "@digest:openshell-gateway@"
 supervisor:
   image:
+    repository: openshell/supervisor
     digest: "@digest:openshell-supervisor@"
   # The destination roots every sandbox's supervisor adds to its trust. The chart mounts the
   # ConfigMap in the gateway, and the Kubernetes driver copies it into each sandbox namespace.
@@ -26,6 +29,7 @@ supervisor:
     additionalCaConfigMapName: platform-destination-roots-v1
 sandboxRuntime:
   image:
+    repository: openshell/sandbox
     digest: "@digest:openshell-sandbox@"
 server:
   externalDbSecret: openshell-gateway-db
