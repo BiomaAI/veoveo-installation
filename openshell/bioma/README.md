@@ -106,6 +106,16 @@ every other Lore request works. The `openshell` step needs the chart's checkout 
 OpenShell `ebd6a1c` (identical to `c80bda201` there), which reads `service.clusterIP`; the declared address is the
 Service's own, so the upgrade changes no live address.
 
+## Native gateway configuration
+
+The Kubernetes values explicitly select native gateway service routing for the
+platform's existing authenticated service routes. OpenShell's independent
+default stays off. Computer `/sandbox` remains an automatic private per-sandbox
+PVC; no fixed shared claim or change to retained-home ownership is introduced.
+The Mac fixture instructions use trusted native Docker `persist_workspace`
+configuration for same-ID lifecycle only. These configuration selections do not
+change the deployed revision/image evidence below.
+
 ## Deployed revisions
 
 [component-lock.json](../../component-lock.json) names each Veoveo component's revision
