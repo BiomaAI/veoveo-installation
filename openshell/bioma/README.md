@@ -88,7 +88,9 @@ example principals.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` is the template's; `factory-v1` carries none.
+- `computer-v1`'s `release_note` in `installation.toml` describes Bioma's n8n 2.50.6
+  Computer update; `factory-v1` carries none. This release retains the existing
+  OpenCode 2.3.2 binary and native gateway, supervisor and sandbox selections.
 
 ## Not yet deployed
 
@@ -119,7 +121,7 @@ other repository, so these provenances are here:
 | `lore` | Lore `344647cd44356a47ebb3409061796a1116951c54`, upstream v0.14.0 with the fork's changes, built on Rust 1.100.0 with the template's Lore Dockerfile, published as `veoveo/lore:344647cd`. Hub, the factory sandboxes and the Computer run this digest |
 | `lore-server` | The same image as `lore`, Lore `344647cd44356a47ebb3409061796a1116951c54`, which serves its HTTP port over TLS and answers a Range on a file's content. Only the Lore server runs it under this name |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `2776b7c` (`computer/Dockerfile`) over the `factory` image (Rust 1.100.0), with OpenCode `7d839dc296d287c42291674867076600a02b695f` (upstream v2.3.2 with the fork's changes) and the `n8n-computer` image (n8n 2.48.7 on Node.js 26.13.1, from the fork at `c5b795ef`, and veoveo-mcp-n8n `ce6b7cf`) |
+| `computer` | The installation at `a8a09b92c6370d9e335673b920d5a4d2d60b18d3` (`computer/Dockerfile`) over the existing `factory` image (Rust 1.100.0), with the existing OpenCode `7d839dc296d287c42291674867076600a02b695f` binary (upstream v2.3.2, SHA-256 `ec56e70e68d986893b8d6b8281f46396c08510fe77fda306764e94f366eeedb6`) and the `n8n-computer` image built from veoveo-mcp-n8n `fa975f8d7619542f2c391d4323f92c045df26a96` (n8n 2.50.6 on Node.js 26.13.1, n8n fork `0dd3bc2e2a6a0637d097bdcd5c28759203b7fcef`) |
 | `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
 | `hub-sdk-cli` | The SDK at `82e0de1`, on rmcp 3.11.0 and Rust 1.100.0, target `cli` |
