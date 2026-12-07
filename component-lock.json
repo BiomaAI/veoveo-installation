@@ -4,7 +4,7 @@
     {
       "name": "veoveo-hub",
       "repository": "https://github.com/VeoveoAI/veoveo-hub",
-      "revision": "18893b8eea46627683c47cefd8d5d82c36de2bed"
+      "revision": "4d231e057d403f8aa87815fae88acafab17fa4e0"
     },
     {
       "name": "veoveo-hub-sdk",
@@ -14,7 +14,7 @@
     {
       "name": "veoveo-mcp-console",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-console",
-      "revision": "b67e9e59b6f8b1d6e54e50a0196559add28f349e"
+      "revision": "50ae71000c000cf603778d834133f83f86e0855a"
     },
     {
       "name": "veoveo-mcp-artifact",
@@ -50,11 +50,11 @@
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:cc92bf8abf1eaac6a6e8ff31366c807454ca7a4217e6e6f49ef56ad1b4b805c7",
     "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:f4d71449efd7a64bf182bf945c698967acf3d5d920f25fcb4ec2e28cd6de7a6e",
-    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:2e2f40f474404017f9f8345091f4173d0b3eb8653e5fc17766fe96d4b4a89293",
+    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:d7d6d3335436cba693a9c23dc1743a82220fade4a2f1bc0a715f0b509a51288b",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:c9cab06a6a01d327fe9113c8a27091f4272e4f77de18711ab629f00c59456f1b",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
-    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:a1ca893efb0e83bce928c161179a7cb5e40499dcb1f1981a5bf45bfc9211610f",
+    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:84138c4a63c0d2debdffc8feaf2cfe343627266fb8440aebc9d2a94cb1daa5cf",
     "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:f6ff3bf71523c6ea2fe90ad0e60877ac0bf8319f8cd8e9c1f0a126f80db5239b",
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658",

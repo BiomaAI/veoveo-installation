@@ -14,8 +14,8 @@ the chart paragraph of `kubernetes/README.md` follow its `lore-catalog` branch a
 what Bioma selected and every other place where a file differs from the template.
 
 The factory base policy and its design also carry the template's focused native
-mount-read addition: `GET /lore/*/repositories/*/links/*/**`, and the profile-free file
-and tree reads `GET /lore/repositories/*/files/**` and `GET /lore/repositories/*/tree/*`.
+mount-read addition, `GET /lore/repositories/*/links/*/**`, and Lore read rules that name
+no profile, as Hub's `/lore` routes name none.
 They are the same rules in both repositories, with Bioma's existing public host; they add
 no write access or transitive repository grant. The deployed component lock is updated only after
 the installer applies the reviewed change.
