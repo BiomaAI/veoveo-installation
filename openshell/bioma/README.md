@@ -111,7 +111,9 @@ Service's own, so the upgrade changes no live address.
 
 The Kubernetes values explicitly select native gateway service routing for the
 platform's existing authenticated service routes. OpenShell's independent
-default stays off. Computer `/sandbox` remains an automatic private per-sandbox
+default stays off. They also enable OpenShell's updates of stopped sandboxes,
+through which the Hub gives a factory sandbox its start command and pushed revision
+while keeping its disk; that flag's default also stays off. Computer `/sandbox` remains an automatic private per-sandbox
 PVC; no fixed shared claim or change to retained-home ownership is introduced.
 The Mac fixture instructions use trusted native Docker `persist_workspace`
 configuration for same-ID lifecycle only. These configuration selections do not
