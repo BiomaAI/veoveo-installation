@@ -44,7 +44,7 @@
     {
       "name": "veoveo-template-installation",
       "repository": "https://github.com/VeoveoAI/veoveo-template-installation",
-      "revision": "bc39b1958f8bc4aa2603d9ad40822040351e6ccc"
+      "revision": "4b33f5964aa525cb55c50affd60c3476b18fe099"
     }
   ],
   "images": {
@@ -59,9 +59,9 @@
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "media": "registry.veoveo-system.svc.cluster.local:5000/veoveo/media@sha256:2bbc4403b31ea8a374fab3193b29d9c6bd8f220cfddc98f6586d8450d534d5f9",
-    "openshell-gateway": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:d7b773c1b6557e5608da56730b6c7dffa2e3dc76869f30ead408464fadfdcb95",
-    "openshell-sandbox": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:8930286210f1c4c899ea2f050e00db02072d033f7167f5abc8865eb6413ca821",
-    "openshell-supervisor": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:4c3f1d2a27a51cbab00ce902f57765151b23ceac314dd6c1a32a7dd8cff54c77",
+    "openshell-gateway": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:84271eff9223c190dc6a3438fb1186d48b7d9f95cf28d8dbbef748160b9abea2",
+    "openshell-sandbox": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:bc9d0ba3a088b2952f7a1c6efc2f5881e6136fb02777692c00ac8aa954bd92c6",
+    "openshell-supervisor": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:0438935d3ee46452f06797525443f1861d3bab8168bdc39d1e3cfeb4b2863060",
     "postgres": "registry.veoveo-system.svc.cluster.local:5000/veoveo/postgres@sha256:f2aa7604fd0102195da0a9bc31c9b3f2fd5f6db8bc5b2591d4630fd4f079b935",
     "runtime-embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/runtime-embedding@sha256:3a60c9823983ec7ca35b9e5227061ff2e08f5fb355240b64bff122a6dc17b3e5",
     "n8n-computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/n8n-computer@sha256:205541721f944ee80b34c96b7efe097f861fe027497229fc351cb7d7a46aa8e9"
