@@ -7,7 +7,7 @@ the repository to read to see a real installation.
 
 It is laid out as if the template had produced it for Bioma. The files are the
 template's Linux K3s path, at template revision
-`51f2c7bd51e9d708a91b56e6f36ca56073302fa4`, with Bioma's values in place of the
+`5eb92cd997b2dad06238c24ec6c1886668fb80bc`, with Bioma's values in place of the
 template's placeholders. [openshell/bioma/](openshell/bioma/README.md) lists Bioma's
 selections and every other difference from the template, with its reason. The
 template's Mac and Docker development fixtures stay in the template.

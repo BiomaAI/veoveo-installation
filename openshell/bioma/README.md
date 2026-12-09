@@ -1,24 +1,12 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `51f2c7bd51e9d708a91b56e6f36ca56073302fa4`, the template's `cleanup` branch over its
-main `67b7032e988a71d80938c4e4e79897f78c3a8152`. The shared files carry Bioma's
-values in place of the template's placeholders, and [DESIGN.md](../../DESIGN.md) is the
-template's, verbatim. Its installer (`installer/`) and its declaration (`installation.toml`)
-follow the template's `template-release-note` branch at
-`87cb6bf597a0404cc89079220244b8d16c722ecd`; [DESIGN.md](../../DESIGN.md), Lore's
-settings and Deployment (`kubernetes/lore.toml`, `lore.yaml`), `openshell.values.yaml`'s
-chart revision and `service.clusterIP`, and the Lore paragraphs of `WORKLOADS.md` and
-the chart paragraph of `kubernetes/README.md` follow its `lore-catalog` branch at
-`ce9e4bc9eda890a9b872d6a5ea5b1e93decfcdd6`, which includes that revision. This page lists
-what Bioma selected and every other place where a file differs from the template.
-
-The factory base policy and its design also carry the template's focused native
-mount-read addition, `GET /lore/repositories/*/links/*/**`, and Lore read rules that name
-no profile, as Hub's `/lore` routes name none.
-They are the same rules in both repositories, with Bioma's existing public host; they add
-no write access or transitive repository grant. The deployed component lock is updated only after
-the installer applies the reviewed change.
+at `5eb92cd997b2dad06238c24ec6c1886668fb80bc`. The shared files carry Bioma's values in
+place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
+verbatim, and the installer (`installer/`) is the template's but for its repository test
+(below). This page lists what Bioma selected and every other place where a file differs
+from the template. The deployed component lock is updated only after the installer
+applies the reviewed change.
 
 ## Placement
 
@@ -95,17 +83,29 @@ example principals.
 
 ## Not yet deployed
 
-The running Lore server's `lore-settings` is [lore.toml](../../kubernetes/lore.toml) as
-`main` holds it, byte for byte, with no hook (SHA-256 `c2da31c4…`, read on 2026-10-26
-UTC).
+These files follow the template's cryptography profile, which the cluster does not run
+yet; [component-lock.json](../../component-lock.json) and the
+[deployed revisions](#deployed-revisions) still name what runs:
 
-On the `lore-catalog` branch, `lore.toml`, `lore.yaml` and `openshell.values.yaml` are
-ahead as well. Lore's repository listing asks Hub, which answers
-`UrcAuthApi.LookupUserPermissions` from Hub's `lore-catalog` branch at `2faa2d2`: apply
-Lore's files after Hub runs that revision; before it, `lore repository list` fails while
-every other Lore request works. The `openshell` step needs the chart's checkout at
-OpenShell `ebd6a1c` (identical to `c80bda201` there), which reads `service.clusterIP`; the declared address is the
-Service's own, so the upgrade changes no live address.
+- The installer makes ML-DSA-87 Hub keys, runs on AWS-LC with the platform's TLS profile
+  and is built with OpenShell `02192b70e9cbe34065b108f23634b6d6f4187803`, the Hub SDK
+  `32f1ed3ec21b04f3d90528c85e6e712515937c59` and core
+  `559157ce1223890edf94b581446b611431d9b0a1`. The template pairs it with the post-quantum
+  Hub, SDK and servers of its own lock.
+- [k3s.yaml](../../kubernetes/k3s.yaml) has K3s serve only TLS 1.3, and the
+  [Kubernetes guide](../../kubernetes/README.md#cluster-and-controllers) creates K3s's
+  certificate authorities with P-384 below an RSA-4096 root and intermediate.
+- [postgres.yaml](../../kubernetes/postgres.yaml) has PostgreSQL serve only TLS 1.3 with
+  `TLS_AES_256_GCM_SHA384`, ML-KEM-1024 first, and the guide's PostgreSQL recipe is
+  P-384; the [identity guide](../../identity/README.md#persistent-local-keycloak) makes
+  the installation CA, and the Lore and SeaweedFS leaves it signs, with that recipe.
+- [tunnel.yaml](../../kubernetes/tunnel.yaml) runs `cloudflared` with `--post-quantum`.
+
+When the rollout deploys, the lock (its `veoveo-template-installation` revision
+included), the [deployed revisions](#deployed-revisions),
+[openshell.values.yaml](../../kubernetes/openshell.values.yaml)'s header and, once
+Hub's ML-DSA-87 access-token key exists, its key ID in the [identity](#identity) table
+and in [entra.example.json](../../identity/entra.example.json) change with it.
 
 ## Native gateway configuration
 
@@ -152,13 +152,18 @@ Besides placeholder values, these files differ from the template:
 |---|---|---|
 | `installation.toml`, `kubernetes/policies/media.yaml`, `openshell/providers/media-generation.yaml`, `component-lock.json` | Media runs against WaveSpeed, with no `media-provider` sandbox, policy, claim or image | Bioma generates real media |
 | `component-lock.json` | Names Bioma's deployed revisions and images, the template's own revision, and no Time | The lock is what Bioma runs. Time is not installed |
-| `component-lock.json` | `openshell-supervisor` is built from OpenShell `38628d8a8`, the template's `5f630f42` with upstream's refresh of expired policy DNS mappings on connect (`4b433e6e3`); the gateway, the sandbox runtime and the chart stay at `5f630f42` | A Computer's OpenCode reuses an address for 30 seconds, and a connection opened just after its mapping expired failed with `EACCES` |
 | `installation.toml` | Cilium's values add `openshell/bioma/kubernetes/cilium-node.values.yaml` | Bioma keeps its node override in this repository |
 | `component-lock.json`, `kubernetes/lore.yaml`, `installer/tests/repository.rs` | The Lore server runs its own image, `@image:lore-server@`, which the installer's test lock names too | `lore` is mounted in Computers and factories, so a new digest there would change their templates. The server's change is to its HTTP files only, and gRPC is the same |
+| `installation.toml`, `openshell/providers/factory-model.yaml`, `factory-strict-probe.yaml`, `kubernetes/hub.example.json` | The `profiles` step also imports `vv-factory-model` (DeepInfra's chat completions), `vv-factory-strict-probe` (a dummy credential strictly bound to an echo route) and the template's `vv-factory-map-tiles`, and the seed's `factory.providers` grants each to repositories by ID | The grantable providers Bioma's factory servers use: a server that calls a model, the strict-binding probe of the provider probe repository, and the Earth server's Map Tiles. The template names `vv-factory-model` in its design but ships no profile for it |
+| `kubernetes/policies/factory-base.yaml` | Adds `hub_mcp`: Hub's `/mcp/*` on its host, every known MCP method, for programs under `/sandbox/src` | A factory server calls other servers through Hub's MCP endpoint with the token Hub's exchange issued for its Task, which names the caller's profile; Hub authorizes each call. The template's base policy has no rule for Hub's MCP endpoint |
+| `installer/tests/repository.rs` | Leaves out the two tests that read the Keycloak alternative's seed, Hub policy and native-control profile | Those files are left out of this repository (below) |
+| `installation.toml`, `kubernetes/openshell.values.yaml`, `tunnel-routes.yaml`, `identity/README.md` | The Keycloak alternative's comments, commented step and route, and the identity guide's section on it, are left out; links to it point to the template at `5eb92cd` | Bioma uses Entra. [DESIGN.md](../../DESIGN.md), verbatim, still links to the Keycloak realm example and that section, which resolve in the template |
+| `kubernetes/openshell.values.yaml` | Its header names the OpenShell source of the images the lock names | The template's header names its own earlier revisions |
+| `kubernetes/tunnel-routes.yaml`, `edge-routes.yaml` | Record Bioma's routes as Cloudflare holds them: Media's route before `/artifacts/`, and the docs' Workers route with no Access application | They record Cloudflare's state; the two first routes match disjoint paths |
 | `kubernetes/hub-config-pvc.yaml`, `postgres-client-ca.yaml`, `seed-service-configs.yaml` | The copy-image markers name the pinned `debian:trixie-slim` copy utility | These values are rendered here; the utility is third-party, pinned at its upstream registry, so the lock does not name it |
 | Comments and sentences that say to render the host, image or gateway ID (`kubernetes/README.md`, `WORKLOADS.md`, `lore.toml`, `openshell.values.yaml`, `embedding-storage.yaml`, `postgres.yaml`, `seed-service-configs.yaml`, `tunnel-routes.yaml`, `policies/console.yaml`, `policies/factory-base.yaml`, `openshell/providers/factory-lore.yaml`, `factory-registration.yaml`, `lore.yaml`) | Reworded | These values are already rendered here |
 | `README.md`, `AGENTS.md` | Describe this repository | Bioma's repository, not the template |
-| Links to template files left out of this repository | Point to the template at `51f2c7b` | These files are the template's Mac and Docker fixtures and its Docker-era reference documents |
+| Links to template files left out of this repository | Point to the template at `5eb92cd` | These files are the template's Mac and Docker fixtures, its Docker-era reference documents and the Keycloak alternative |
 
 `lore.yaml`, `postgres.yaml` and the Hub, Computer and factory driver configurations
 keep the template's `@image:<name>@` placeholders, which the installer fills from the
@@ -170,14 +175,15 @@ local Keycloak and Envoy, the Docker gateway configuration, policies and mounts,
 Docker Lore configuration, the Docker variants of the Computer files, and the
 Docker-era `openshell/` documents. Time's registration profile,
 `openshell/providers/time-registration.yaml`, is left out too, because Time is not
-installed.
+installed, and so are the Media fixture provider's files, because Media runs against
+WaveSpeed. The Keycloak alternative's files are left out because Bioma uses Entra:
+`kubernetes/keycloak.yaml`, `postgres-keycloak.sql`,
+`policies/hub-computer-keycloak.example.yaml`,
+`openshell/providers/keycloak-hub-native-control.example.yaml` and the Keycloak
+examples in `identity/`.
 
-The installer client source follows the template's Hub SDK and CLI-library pin
-`c4e6bb5bd6c76c7dc0d61712d45756051ecb643c` (rmcp 3.12.1). This changes the
-operator binary's Hub dependency graph. The installer also adopts the matching
-OpenShell SDK, policy and provider-profile source at `e2ec99ebfee05d711f115d6a2f58fde620bcfbe8`
-for the coordinated native release. These source changes select no deployed image;
-that release's digests remain qualification inputs.
+The installer is the template's at `5eb92cd`, with the repository-test differences
+above. Its compiled clients select no deployed image.
 
 ## Native verified skill configuration
 
@@ -200,7 +206,7 @@ is built from the exact source and binary inputs recorded above.
 
 ## Coordinated native substrate selection
 
-Hub image `registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:5b21b37dfe26ea6a1f45be47c67c707dcf4488352e7a1350151a4bc13a74ec93` is built from `890a9e6bd1b80b21a48c94ba4649ce64d84f6b19`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is `ec198dbab74488bc010870a0240fba42c56c2994`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
+Hub's image is the lock's `hub`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is the template's, `02192b70e9cbe34065b108f23634b6d6f4187803`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
 
 The native OpenShell chart explicitly selects image repositories
 `openshell/gateway`, `openshell/supervisor` and `openshell/sandbox` under the
