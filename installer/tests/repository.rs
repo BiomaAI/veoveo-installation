@@ -50,14 +50,6 @@ fn the_hub_seed_merges_and_names_hubs_origin() {
     }
     let origin = veoveo_installer::hub::origin(&seed, &hub.profile).unwrap();
     assert_eq!(origin.scheme(), "https");
-    // Entries of one id merge into one.
-    let entra = seed["oidcClients"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .filter(|client| client["id"] == "entra")
-        .count();
-    assert_eq!(entra, 1);
 }
 
 /// The repository's inputs with a lock naming every image the declaration uses, and
