@@ -29,7 +29,7 @@
         "source": "file",
         "path": "/etc/veoveo/hub/authorization-server.jwks.json"
       },
-      "accessTokenKeyId": "nr-CyVKgU-7yqss1O9KW-8gr4WMw8a1JWOupDeCieFc",
+      "accessTokenKeyId": "Kr8dpXgEaGYEiufmUd5epKRzeC9xyfTj4-SZnDFxk-A",
       "accessTokenSigningKey": "access_token_signing_key",
       "identityProvider": "entra",
       "authorizationEndpoint": "https://veoveo.bioma.ai/oauth/authorize",

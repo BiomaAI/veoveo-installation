@@ -55,7 +55,7 @@ applies the reviewed change.
 | Hub's Entra broker application (confidential Web app, `/oauth/callback`), the `entra` client | `853550a7-5fd4-421c-abd2-bea0216fa579` |
 | OpenShell gateway resource application (gateway OIDC audience) | `8a6d434f-8c4c-4e2c-9756-9b2d94118d17` |
 | Gateway app roles, in the `roles` claim | `openshell-admin`, `openshell-user` |
-| Hub access-token signing key ID | `nr-CyVKgU-7yqss1O9KW-8gr4WMw8a1JWOupDeCieFc` |
+| Hub access-token signing key ID | `Kr8dpXgEaGYEiufmUd5epKRzeC9xyfTj4-SZnDFxk-A` |
 | Hub installation names | the template's: tenant `reference`, policy revision `reference-policy` |
 
 Principal object IDs, grants, groups, repository registrations and assignments are
