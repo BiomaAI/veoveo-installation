@@ -44,7 +44,7 @@
     {
       "name": "veoveo-template-installation",
       "repository": "https://github.com/VeoveoAI/veoveo-template-installation",
-      "revision": "4b33f5964aa525cb55c50affd60c3476b18fe099"
+      "revision": "e7a61d324786db3986ccd17e522ec988004b20d5"
     }
   ],
   "images": {

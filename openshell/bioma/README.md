@@ -81,31 +81,25 @@ example principals.
   Computer update; `factory-v1` carries none. The Computer includes OpenCode 2.4.4
   and the mounted Hub command-line client built with rmcp 3.12.1.
 
-## Not yet deployed
+## Cryptography
 
-These files follow the template's cryptography profile, which the cluster does not run
-yet; [component-lock.json](../../component-lock.json) and the
-[deployed revisions](#deployed-revisions) still name what runs:
+Bioma runs the template's cryptography profile:
 
 - The installer makes ML-DSA-87 Hub keys, runs on AWS-LC with the platform's TLS profile
   and is built with OpenShell `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, the Hub SDK
   `32f1ed3ec21b04f3d90528c85e6e712515937c59` and core
-  `559157ce1223890edf94b581446b611431d9b0a1`. The template pairs it with the post-quantum
-  Hub, SDK and servers of its own lock.
-- [k3s.yaml](../../kubernetes/k3s.yaml) has K3s serve only TLS 1.3, and the
-  [Kubernetes guide](../../kubernetes/README.md#cluster-and-controllers) creates K3s's
-  certificate authorities with P-384 below an RSA-4096 root and intermediate.
+  `559157ce1223890edf94b581446b611431d9b0a1`.
+- [k3s.yaml](../../kubernetes/k3s.yaml) has K3s serve only TLS 1.3. Bioma's K3s predates
+  the guide's custom authorities, so its authorities were rotated in place with K3s's
+  `rotate-default-ca-certs.sh` from the pinned release, edited the same way: P-384
+  root and intermediates signed with SHA-384, and an RSA-3072 service-account key added
+  to the old one. The rotation cross-signs, so the API server's chain still carries the
+  earlier P-256 intermediate until a rotation without cross-signing.
 - [postgres.yaml](../../kubernetes/postgres.yaml) has PostgreSQL serve only TLS 1.3 with
-  `TLS_AES_256_GCM_SHA384`, ML-KEM-1024 first, and the guide's PostgreSQL recipe is
-  P-384; the [identity guide](../../identity/README.md#persistent-local-keycloak) makes
-  the installation CA, and the Lore and SeaweedFS leaves it signs, with that recipe.
+  `TLS_AES_256_GCM_SHA384`, ML-KEM-1024 first. The installation CA and the PostgreSQL,
+  Lore and SeaweedFS leaves are P-384, made with the guide's recipe.
+- OpenShell's chart made the gateway's P-384 CA and leaves.
 - [tunnel.yaml](../../kubernetes/tunnel.yaml) runs `cloudflared` with `--post-quantum`.
-
-When the rollout deploys, the lock (its `veoveo-template-installation` revision
-included), the [deployed revisions](#deployed-revisions),
-[openshell.values.yaml](../../kubernetes/openshell.values.yaml)'s header and, once
-Hub's ML-DSA-87 access-token key exists, its key ID in the [identity](#identity) table
-and in [entra.example.json](../../identity/entra.example.json) change with it.
 
 ## Native gateway configuration
 
@@ -128,16 +122,16 @@ other repository, so these provenances are here:
 
 | Image | Built from |
 |---|---|
-| `openshell-gateway` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:d7b773c1b6557e5608da56730b6c7dffa2e3dc76869f30ead408464fadfdcb95` |
-| `openshell-supervisor` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:4c3f1d2a27a51cbab00ce902f57765151b23ceac314dd6c1a32a7dd8cff54c77` |
-| `openshell-sandbox` | OpenShell 0.1.11, source `e7326bd05028427eef69758358b3cbb8ce9906da`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:8930286210f1c4c899ea2f050e00db02072d033f7167f5abc8865eb6413ca821` |
-| `lore` | Lore 0.15.0, source `f8f4e2bd6dc9c1e4985bf51361a763bcab209d71`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658`; explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
-| `lore-server` | Lore 0.15.0, source `f8f4e2bd6dc9c1e4985bf51361a763bcab209d71`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:7d8776afec7ec585cbd32a2115b25a5ebf6f2ebc6e49f73f6b44270d7e748658`; explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
+| `openshell-gateway` | OpenShell 0.1.12-dev.92, source `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/gateway@sha256:84271eff9223c190dc6a3438fb1186d48b7d9f95cf28d8dbbef748160b9abea2` |
+| `openshell-supervisor` | OpenShell 0.1.12-dev.92, source `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:0438935d3ee46452f06797525443f1861d3bab8168bdc39d1e3cfeb4b2863060` |
+| `openshell-sandbox` | OpenShell 0.1.12-dev.92, source `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/sandbox@sha256:bc9d0ba3a088b2952f7a1c6efc2f5881e6136fb02777692c00ac8aa954bd92c6` |
+| `lore` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
+| `lore-server` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `22804f504eecccddda7a251741b1bc80b5f3450b` (`computer/Dockerfile`) over factory `01c84a7dcb446f530488096ab0b696cdfc3ce457c0e42b7627796b6a3fbe4a7c`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `60c43557cd2757494324cede467562af2c7317e5394d1d26b86422e9e03afe9b`, built from veoveo-mcp-n8n `82fc9bac978876cbd081ef1cef951de366df9356` (n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, fork `4132d3daa20fd7a5abf73d33058b793f56e8b45b`). Full Computer manifest: `sha256:f4d71449efd7a64bf182bf945c698967acf3d5d920f25fcb4ec2e28cd6de7a6e` |
-| `factory` | The template at `d5f5a26`, on Rust 1.100.0, the base of the `computer` image; no workload runs it directly |
+| `computer` | The installation at `74d66b8aa497ec36c5527901da4ddc524954e594` (`computer/Dockerfile`) over factory `3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `205541721f944ee80b34c96b7efe097f861fe027497229fc351cb7d7a46aa8e9`, built from veoveo-mcp-n8n `64cdcaf5fa448f8b1ab37a34a7c91aa69bc0d91a` (n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, fork `4132d3daa20fd7a5abf73d33058b793f56e8b45b`). Full Computer manifest: `sha256:7fe1f01a179c870530e33f712cc645d321a16092083f52ea3b615a7ca2d71287` |
+| `factory` | The installation at `74d66b8`, on Rust 1.100.0, trusting the installation's P-384 Lore and storage roots; the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
-| `hub-sdk-cli` | The SDK at `c4e6bb5bd6c76c7dc0d61712d45756051ecb643c`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`; ELF SHA-256 `b54a44616cce0d9afe908200b6e041e3eaf7b94e762fb356171f287153ec2b39`, image manifest `sha256:f6ff3bf71523c6ea2fe90ad0e60877ac0bf8319f8cd8e9c1f0a126f80db5239b`. This mounts the new CLI without selecting a new Hub image |
+| `hub-sdk-cli` | The SDK at `32f1ed3ec21b04f3d90528c85e6e712515937c59`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`, with the SDK's TLS profile on AWS-LC; image manifest `sha256:0f7ab94747345acf76c30fea907d3ddbc514775d01e624e3324015e14620f7cf` |
 
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
 revision is the template's main that these files last took, and the images above name
@@ -206,7 +200,7 @@ is built from the exact source and binary inputs recorded above.
 
 ## Coordinated native substrate selection
 
-Hub's image is the lock's `hub`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is the template's, `76b521a0677b33e5e4c362ed947d3a0d6fde3276`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
+Hub's image is the lock's `hub`. The operator uses OpenShell CLI source `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, binary SHA-256 `a7d534198580b4010332d3f614e0dfe2a4cdb2d1e156075d7592171255cbe26d`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is the template's, `76b521a0677b33e5e4c362ed947d3a0d6fde3276`; service-image and compiled-client identities are recorded separately. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
 
 The native OpenShell chart explicitly selects image repositories
 `openshell/gateway`, `openshell/supervisor` and `openshell/sandbox` under the
