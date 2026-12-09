@@ -5,11 +5,12 @@ Local Keycloak, its Compose services and `veoveo-installer fixture` (`keycloak`,
 installation, `veoveo-installer identity hub` prepares Hub's trusted files from the
 identity provider's registration (see the
 [design](../DESIGN.md#applying-an-installation)). Build it with
-`cargo build --release --manifest-path installer/Cargo.toml`. Linux uses Entra and
-needs no Keycloak: its Hub seed is [entra.example.json](entra.example.json)
+`cargo build --release --manifest-path installer/Cargo.toml`. The Linux reference
+uses Entra and needs no Keycloak: its Hub seed is [entra.example.json](entra.example.json)
 merged with the [K3s Hub fragment](../kubernetes/hub.example.json), as the
 [workload bootstrap](../kubernetes/WORKLOADS.md#hub-and-automatic-private-computers)
-describes.
+describes. An installation that wants its own identity provider runs
+[Keycloak in the cluster](https://github.com/VeoveoAI/veoveo-template-installation/blob/5eb92cd997b2dad06238c24ec6c1886668fb80bc/identity/README.md#keycloak-in-the-cluster) instead.
 
 Local development uses persistent Keycloak. The remote Linux reference uses
 Microsoft Entra ID. Installers may keep the bundled Keycloak service or configure
@@ -18,6 +19,11 @@ Veoveo's responsibility. The qualified local Lore path uses its maintained auth
 patches.
 
 ## Persistent local Keycloak
+
+The installation CA, like every CA and certificate the installation issues, uses
+P-384 with an expiry: create it, and the Lore and SeaweedFS leaves it signs, with the
+[PostgreSQL recipe](../kubernetes/README.md#postgresql-and-native-storage-identities),
+naming its key `tls/private/ca.key` and its certificate `tls/ca/ca.crt`.
 
 After creating the installation CA and preparing the ignored `.env`, run from
 the installation root:
@@ -48,7 +54,7 @@ through the identity edge's Docker alias.
 This bootstrap exposes only Keycloak. Native OpenShell service ingress has been
 qualified with sandbox DNS, matching request authority and verified TLS. Actual
 Hub and Time application qualification remains pending; follow the
-[native setup](https://github.com/VeoveoAI/veoveo-template-installation/blob/51f2c7bd51e9d708a91b56e6f36ca56073302fa4/openshell/HUB_TIME.md) and execution checklist. This
+[native setup](https://github.com/VeoveoAI/veoveo-template-installation/blob/5eb92cd997b2dad06238c24ec6c1886668fb80bc/openshell/HUB_TIME.md) and execution checklist. This
 Compose/Envoy stack provides no Hub route or application alias. The former Docker
 application restart path is removed; manage Hub through its native workload.
 
@@ -221,15 +227,14 @@ normal encrypted backup process too. Test restoration before relying on a backup
 ## Installer choice and the Linux reference
 
 Bundled Keycloak is a supported provider choice, not a required Veoveo dependency.
-For a network installation, give Keycloak its own HTTPS hostname, adjust
-`KC_HOSTNAME`, Envoy's hosts/certificate/forwarded headers, the Hub's issuer,
-client callback and identity configuration together. Keep the database and
+On Linux it runs in the cluster, as [the template's guide](https://github.com/VeoveoAI/veoveo-template-installation/blob/5eb92cd997b2dad06238c24ec6c1886668fb80bc/identity/README.md#keycloak-in-the-cluster) describes, not from this
+Compose stack. Keep the database and
 management interface private. Use the provider's supported clustering and backup
 configuration when the installation needs high availability. A local loopback
 configuration is not a public production ingress configuration.
 
 For Entra, omit the `keycloak` Compose profile and its three services. Follow
-[reference preparation](https://github.com/VeoveoAI/veoveo-template-installation/blob/51f2c7bd51e9d708a91b56e6f36ca56073302fa4/openshell/REFERENCE.md) and the existing helper's
+[reference preparation](https://github.com/VeoveoAI/veoveo-template-installation/blob/5eb92cd997b2dad06238c24ec6c1886668fb80bc/openshell/REFERENCE.md) and the existing helper's
 `--identity-provider entra` path. [entra.example.json](entra.example.json) shows
 the full standard catalog shape, with deliberately unenrolled example UUIDs and
 a placeholder signing-key thumbprint; do not deploy it unchanged. Point the relevant profile and authorization

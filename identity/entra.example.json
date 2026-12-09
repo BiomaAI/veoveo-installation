@@ -165,7 +165,9 @@
       "identityProvider": "entra",
       "authorizationServer": "hub",
       "allowedResources": [
-        "https://veoveo.bioma.ai/mcp/local"
+        "https://veoveo.bioma.ai/mcp/computer",
+        "https://veoveo.bioma.ai/mcp/local",
+        "https://veoveo.bioma.ai/resources/lore"
       ],
       "clientId": "853550a7-5fd4-421c-abd2-bea0216fa579",
       "redirectUri": "https://veoveo.bioma.ai/oauth/callback",
