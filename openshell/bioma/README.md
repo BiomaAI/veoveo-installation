@@ -88,7 +88,7 @@ yet; [component-lock.json](../../component-lock.json) and the
 [deployed revisions](#deployed-revisions) still name what runs:
 
 - The installer makes ML-DSA-87 Hub keys, runs on AWS-LC with the platform's TLS profile
-  and is built with OpenShell `02192b70e9cbe34065b108f23634b6d6f4187803`, the Hub SDK
+  and is built with OpenShell `76b521a0677b33e5e4c362ed947d3a0d6fde3276`, the Hub SDK
   `32f1ed3ec21b04f3d90528c85e6e712515937c59` and core
   `559157ce1223890edf94b581446b611431d9b0a1`. The template pairs it with the post-quantum
   Hub, SDK and servers of its own lock.
@@ -206,7 +206,7 @@ is built from the exact source and binary inputs recorded above.
 
 ## Coordinated native substrate selection
 
-Hub's image is the lock's `hub`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is the template's, `02192b70e9cbe34065b108f23634b6d6f4187803`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
+Hub's image is the lock's `hub`. The operator uses OpenShell CLI source `e7326bd05028427eef69758358b3cbb8ce9906da`, binary SHA-256 `70130b2eddeec7b6461fe3d3bb55516e36300175b2c80ea048e9d7f5168cc1e4`, and a detached chart from that same source. The installer's compiled OpenShell SDK/policy/providers source is the template's, `76b521a0677b33e5e4c362ed947d3a0d6fde3276`; service-image and compiled-client identities are recorded separately. The qualified Computer and mounted Hub SDK CLI selections remain unchanged. Native gateway service routing is enabled by the installation; private Helm overrides must preserve that value in the rendered gateway configuration.
 
 The native OpenShell chart explicitly selects image repositories
 `openshell/gateway`, `openshell/supervisor` and `openshell/sandbox` under the

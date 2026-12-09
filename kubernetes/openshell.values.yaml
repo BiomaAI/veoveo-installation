@@ -1,5 +1,5 @@
 # OpenShell gateway, supervisor, sandbox runtime, operator CLI and chart use
-# the qualified native source e7326bd05028427eef69758358b3cbb8ce9906da.
+# the qualified native source 76b521a0677b33e5e4c362ed947d3a0d6fde3276.
 # Explicit image repositories select the installation's existing registry layout.
 # Component-lock supplies the three immutable image digests; the operator's
 # private helm.openshell.source selects its detached chart checkout.
