@@ -17,6 +17,11 @@ tunnel. K3s has an independent embedded datastore. Gateway and application Postg
 roles/databases are distinct and share one PostgreSQL instance. This is a
 single-node recovery target, not qualified multi-host HA.
 
+K3s serves only TLS 1.3, and its certificate authorities are created before its first
+start: RSA-4096 root and intermediate, P-384 below them and an RSA-3072
+service-account key. The leaf keys K3s generates itself stay P-256, an exception the
+platform records.
+
 Cilium enforces Kubernetes ingress and egress policy; K3s's own Flannel, network
 policy, Traefik and ServiceLB are disabled. The Agent Sandbox controller and CRDs are
 a prerequisite of OpenShell's Kubernetes driver. Workloads live in OpenShell
@@ -27,7 +32,7 @@ holds factory instances, and Hub creates one workspace for each Computer owner.
 These runtime names are the installation's. Foundation services run in the
 `veoveo-system` namespace and the gateway in `openshell`; OpenShell creates a
 namespace for each workspace. A platform sandbox is named after what it runs: `hub`,
-`console`, `artifact`, `media`, `embedding` and `embedding-runtime`. Media reaches WaveSpeed, so there is no `media-provider` here.
+`console`, `artifact`, `media`, `media-provider`, `embedding` and `embedding-runtime`.
 Hub names a factory instance's sandbox after its deployment ID and a Computer's after
 its Computer ID. The Computer template is `computer-v<n>`, and provider profiles are
 `vv-<role>`.
@@ -98,6 +103,15 @@ modules and `veoveo-n8n-computer` run as programs of the Computer version. Each 
 Hub when it restarts, a Computer as a new Computer version, and a factory instance
 when its next push recreates it.
 
+OpenShell's gateway, supervisor and sandbox images come from one revision of the
+VeoveoAI fork. An installation adopts a revision only after
+[veoveo-qualify-openshell](https://github.com/VeoveoAI/veoveo-qualify-openshell)
+reports no failed scenario for it on macOS and on a Linux host with a GPU, run against
+a standalone gateway built from that revision. The suite commits its reports under
+`results/<version>/`, and the adoption's record names them. A limit the revision lifts
+is a design to revisit; a limit it adds, or a failure, stops the adoption until a design
+decides it.
+
 ## Identity
 
 Lore owns source/revision semantics and enforces its unchanged native signed-token
@@ -118,6 +132,24 @@ in OpenShell custody. A local Keycloak stays outside OpenShell: the gateway
 initializes its OIDC issuer before it recovers workloads, so an issuer hosted inside it
 could never start. An installation that uses Entra or another external issuer runs no
 Keycloak.
+
+An installation that wants its own identity provider on Linux runs Keycloak in the
+cluster, as a Kubernetes workload beside PostgreSQL and Lore, never as an OpenShell
+sandbox, for the same reason. Its realm is imported at its start from
+[identity/keycloak-realm.example.json](identity/keycloak-realm.example.json): the Hub's
+broker client, which puts `groups`, `roles` and `tenant` in the ID token; the OpenShell
+resource `openshell`, whose roles carry the gateway's roles and scopes in `roles`, as
+Entra's app roles do; Hub's native-control client with exactly the scopes the Entra
+reference assigns; and the operators' OpenShell command-line client. Its database and
+login are its own on the installation's PostgreSQL. The issuer is public
+(`https://auth.{host}/realms/veoveo`), since browsers sign in there, and the Hub and the
+gateway reach it by that address, as they reach Entra; it must answer before the
+gateway starts. Choosing Keycloak swaps four inputs for their Keycloak examples: Hub's
+seed, Hub's network policy, Hub's native-control provider profile and the gateway's
+OIDC values. Nothing in Hub, Lore, Computers or factories depends on the choice. The
+realm signs its tokens with ES384 on a P-384 key, which Hub and the gateway accept
+from an identity provider, until Keycloak signs with ML-DSA-87. The
+[identity guide](identity/README.md#keycloak-in-the-cluster) lists the steps.
 
 Installation administration is the identity provider's `administrator` app role,
 which Hub reads from the token's `roles` claim and which the control-plane policy rule
@@ -184,6 +216,11 @@ settings change with `ALTER SYSTEM`. A new PostgreSQL major version starts only 
 development data may instead start from an empty volume. An operator's declared roles would fight the
 memberships PostgreSQL gives Hub's role in every role it creates. `pg_hba.conf` admits
 TLS with a password to every database, so databases created at run time are reachable.
+The server speaks only TLS 1.3 with `TLS_AES_256_GCM_SHA384`, and offers `MLKEM1024`,
+then the hybrids `SecP384r1MLKEM1024` and `X25519MLKEM768`, then `secp384r1` for a
+client with no ML-KEM, as the platform's
+[cryptography profile](https://github.com/VeoveoAI/veoveo-docs/blob/main/ARCHITECTURE.md#cryptography)
+asks. Its CA and certificate are P-384.
 The gateway, Lore and Hub name the CA through `sslrootcert`; servers in sandboxes
 verify against the platform roots, so the server database URL Hub hands out keeps
 `sslmode=verify-full` without `sslrootcert`. There is no connection pooler: Core-backed
@@ -256,17 +293,29 @@ refreshed by the gateway with each one's own Hub client,
 `vv-<server>-registration`, and Hub's own `vv-hub-native-control` and
 `vv-hub-forwarder`, which never attach to a Computer.
 
+A factory instance may also get grantable providers: `vv-factory-model`, the model
+endpoint for a server that calls a model, and one profile for each integration the
+installation enables, such as `vv-factory-map-tiles`
+([profile](openshell/providers/factory-map-tiles.yaml)), a Google Maps Platform key for
+the Earth server's forwarder and place search, whose placeholder the proxy replaces only in
+the `key` query parameter of Photorealistic 3D Tiles' GET routes and the Geocoding API's GET
+route, with strict binding. A branch requests profiles by name; Hub attaches to the instance
+only those the control plane grants to its repository, and the instance's status names
+each requested profile that was not granted. A request never adds a policy rule beyond
+the profile's own endpoints, so a branch still cannot raise its own authority. An
+integration that refreshes its own tokens keeps its refresh material in the gateway's
+custody, set up once by an operator or by a person connecting the service through Hub.
+
 ## Public Ingress
 
-One public host serves the installation. The remotely managed Cloudflare tunnel's
-routes are, in order: `/artifacts/` goes to SeaweedFS's S3 Service with the public Host,
-path, query and headers unchanged, because SigV4 binds them; when Media completes its
-runs by provider webhooks, `/media/operations/{operation_id}/{token}` goes to Media
-through OpenShell's native service exposure, and no other Media path is public;
-everything else goes to Hub through OpenShell's native service exposure. An
-installation whose Media checks run status instead publishes no Media route. The
-tunnel verifies TLS to every Service against its public CA. Public origins stay
-installation data.
+One public host and one wildcard below it serve the installation, such as
+`veoveo.example.com` and `*.apps.veoveo.example.com`. The wildcard holds the Hub's app
+origins: `sandbox.apps.{host}` for the sandbox proxy of every self-contained app, and
+`{slug}.apps.{host}` for a server's own app origin, so a server that ships a full web
+application needs no DNS or certificate change. An installation asks its domain owner
+for both names once. A two-level wildcard needs a certificate that names it: on
+Cloudflare, Advanced Certificate Manager issues one, because Universal SSL covers only
+one level below the zone.
 
 Previews of files and other untrusted content run on a content domain, such as
 `veoveo-content.example.net`, which the installation sets as Hub's `VEOVEO_CONTENT_ORIGIN`. It
@@ -274,7 +323,28 @@ is another registrable domain from the public host's, so a browser sends it none
 an App's cookies, and Universal SSL's `*.{domain}` covers its one label. Its zone
 bypasses the edge cache and rewrites nothing, because a cached file would skip the check Hub
 makes on every request and a rewritten one would not be the file. Its wildcard reaches Hub's
-`apps` service through OpenShell's native service exposure.
+`apps` service as the Apps wildcard does.
+
+The remotely managed Cloudflare tunnel's routes are, in order: `/artifacts/` on the
+public host goes to SeaweedFS's S3 Service with the public Host, path, query and headers
+unchanged, because SigV4 binds them; when Media completes its runs by provider webhooks,
+`/media/operations/{operation_id}/{token}` goes to Media through OpenShell's native
+service exposure, and no other Media path is public; everything else on the public host
+goes to Hub's `http` service through OpenShell's native service exposure, and every
+name under the wildcard and under the content domain goes to Hub's `apps` service the same way. Native ingress selects
+a service by its own hostname and rewrites the Host Hub sees, so the tunnel route names
+the service, and Hub tells the public host from the app origins by the listener a request
+arrives on, never by a Host header. On the wildcard route, which overrides the Host,
+`cloudflared` sets `X-Forwarded-Host` to the name the browser asked for, replacing any
+value a client sent, and native ingress passes it on; Hub reads it on its `apps` listener
+alone, to tell the sandbox origin and each server's app origin apart. An ingress other
+than Cloudflare's must set that header the same way. An
+installation whose Media checks run status instead publishes no Media route. The tunnel
+verifies TLS to every Service against its public CA. Public origins stay installation
+data. `cloudflared` runs with `--post-quantum`, so its connections to the edge use a
+post-quantum key exchange over QUIC or do not come up; the installation's network must
+let the tunnel reach Cloudflare over UDP. The zone's minimum TLS version for the public
+host and its wildcards is 1.3; browsers reach the edge with `X25519MLKEM768`.
 
 An installation may also serve static pages, such as its documentation, under one path of
 its public host from Cloudflare's edge. A Workers route, `{host}/{path}/*`, answers those
@@ -285,14 +355,13 @@ signs people in with the installation's identity provider. The Worker, its route
 the Access application live in Cloudflare, outside `veoveo-installer apply`; the
 installation records them in [edge-routes.yaml](kubernetes/edge-routes.yaml), as it records
 the tunnel's routes. The steps are in the
-[workload guide](kubernetes/WORKLOADS.md#static-pages-at-the-edge). Bioma serves its documentation at `/docs/` with the veoveo-docs Worker, public by the owner's choice.
+[workload guide](kubernetes/WORKLOADS.md#static-pages-at-the-edge).
 
 ## Factory
 
 Factory sandboxes run in `vv-factory`. Each gets the base policy
 [factory-base.yaml](kubernetes/policies/factory-base.yaml): its checkout in
-`/sandbox/src`, Hub's metadata, token and MCP endpoints, the last for a server's calls
-into other servers with the token Hub's exchange issues for its Task, PostgreSQL, and open internet
+`/sandbox/src`, Hub's metadata and token endpoints, PostgreSQL, and open internet
 access stated as one explicit rule, every name of three or more labels plus the
 two-label names people need on ports 80 and 443, since OpenShell refuses a wildcard of two
 labels or fewer, so it can be tightened later. Inspected
@@ -615,10 +684,11 @@ seeds an empty control plane from this repository.
 
 `veoveo-installer identity hub` prepares Hub's trusted files in the private
 directory from the identity provider's registration: `hub.env` with Hub's own keys
-(the forwarded-token and access-token Ed25519 keys, the audit and refresh-delivery keys
+(the forwarded-token and access-token ML-DSA-87 keys, the audit seed and the
+refresh-delivery key
 and the registration secret), the secrets `[identity.secrets]` supplies and the
 settings `[identity.environment]` holds; the authorization server's public key set,
-whose key ID is its RFC 7638 thumbprint; and the seed `hub.json`, the repository's seed
+an RFC 9964 `AKP` key whose key ID is its RFC 7638 thumbprint; and the seed `hub.json`, the repository's seed
 with that key ID and the people of the earlier seed or of `[identity] people`, never
 the examples; a seed holding the same document however laid out is kept. Keys are
 made once: over existing files it recovers them, checks that they agree with what the
