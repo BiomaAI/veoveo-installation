@@ -77,7 +77,7 @@ example principals.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` describes the n8n 3.4.4
+- `computer-v1`'s `release_note` in `installation.toml` describes the post-quantum
   Computer update; `factory-v1` carries none. The Computer includes OpenCode 2.4.4
   and the mounted Hub command-line client built with rmcp 3.12.1.
 
