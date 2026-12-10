@@ -55,7 +55,7 @@
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
     "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:8751b1b767964f6b7efeafd28f10751efea29955083d809333436a93e1a49aa1",
-    "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:0f7ab94747345acf76c30fea907d3ddbc514775d01e624e3324015e14620f7cf",
+    "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:827980b139e0a079c1db8c312bdeeeda03b082913496bb84472e292c3bfab265",
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "media": "registry.veoveo-system.svc.cluster.local:5000/veoveo/media@sha256:2bbc4403b31ea8a374fab3193b29d9c6bd8f220cfddc98f6586d8450d534d5f9",
