@@ -111,14 +111,11 @@
       "workspace": "installation",
       "name": "factory-v1"
     },
-    "templateAssignments": [
+    "resourceOverrides": [
       {
         "repository": "c0058c0a0892a5fdb4e399d4009f8fb7",
         "branch": "main",
-        "template": {
-          "workspace": "installation",
-          "name": "factory-16gi"
-        }
+        "memory": "16Gi"
       }
     ],
     "port": 8800,

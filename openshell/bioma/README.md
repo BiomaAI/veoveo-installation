@@ -74,10 +74,10 @@ example principals.
   `veoveo-mcp-usd`, whose image opts in to the GPU, and the Lore repository `usd-demo` holds its scenes.
 - Thumb and Repo are not installed services either. Each runs as a factory instance from its own Lore repository: `veoveo-mcp-thumb`,
   whose image opts in to the GPU, and `veoveo-mcp-repo`.
-- The control-plane seed assigns `factory-16gi` to the Sim Factory's `main` branch
-  for its cold Bevy/Nexus build. The template has a 16 GiB memory limit.
-  It shares the default's four-CPU limit and zero CPU and memory requests.
-  Other branches and linked runners use the 8 GiB `factory-v1` default.
+- The control-plane seed sets a 16 GiB memory limit for the Sim Factory's `main`
+  branch for its cold Bevy/Nexus build. All Factory sandboxes use `factory-v1`,
+  with a four-CPU limit and zero CPU and memory requests. Unmatched branches and
+  linked runners use the shared template's 8 GiB memory limit.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
