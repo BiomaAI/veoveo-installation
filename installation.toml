@@ -165,6 +165,10 @@ Use the skill manifest and file addresses returned by Skills discovery."""
 workspace = "installation"
 name = "factory-v1"
 driver_config = "kubernetes/factory-driver-config.json"
+[[step.template]]
+workspace = "installation"
+name = "factory-16gi"
+driver_config = "kubernetes/factory-16gi-driver-config.json"
 
 # The files of Hub's trusted claim: those from this repository, each named by its
 # content, which the seed names as @claim:<name>@, and Hub's private files. Written
@@ -288,8 +292,8 @@ registers = "embedding"
 
 # Hub's live control plane, published through its administrative route, never reset;
 # a first installation's Hub seeds itself from its claim. Hub restarts when a section it
-# reads only at its start changes, `factory` but for its provider grants, which Hub reads
-# at each push. Then the servers' registrations are checked, and
+# reads only at its start changes. Hub reads Factory provider grants and template
+# assignments at each push. Then the servers' registrations are checked, and
 # the claim's files no revision names any longer are removed.
 [[step]]
 name = "hub-control-plane"

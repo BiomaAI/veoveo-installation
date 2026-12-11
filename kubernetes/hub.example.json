@@ -111,6 +111,16 @@
       "workspace": "installation",
       "name": "factory-v1"
     },
+    "templateAssignments": [
+      {
+        "repository": "c0058c0a0892a5fdb4e399d4009f8fb7",
+        "branch": "main",
+        "template": {
+          "workspace": "installation",
+          "name": "factory-16gi"
+        }
+      }
+    ],
     "port": 8800,
     "hubIssuer": "https://veoveo.bioma.ai",
     "loreServer": "grpcs://lore.veoveo-system.svc.cluster.local:41337",
