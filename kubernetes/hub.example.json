@@ -149,7 +149,8 @@
       {
         "provider": "vv-factory-map-tiles",
         "repositories": [
-          "a7b11f8dbd4f07e0d3685e30a447acca"
+          "a7b11f8dbd4f07e0d3685e30a447acca",
+          "1743b9392dd61ffb084f1164eca580f7"
         ]
       }
     ]
