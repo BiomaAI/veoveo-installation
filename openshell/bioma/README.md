@@ -96,9 +96,9 @@ preserve all other grants. If the exact grant already exists, keep it once.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` describes the post-quantum
-  Computer update; `factory-v1` carries none. The Computer includes OpenCode 2.4.4
-  and the mounted Hub command-line client built with rmcp 3.12.1.
+- `computer-v1`'s `release_note` in `installation.toml` describes startup recovery
+  when the Hub credential is temporarily unavailable and automatic setup of the n8n
+  Assistant. The mounted Hub command-line client uses rmcp 3.12.1.
 
 ## Cryptography
 
@@ -147,7 +147,7 @@ other repository, so these provenances are here:
 | `lore` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `lore-server` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The installation at `74d66b8aa497ec36c5527901da4ddc524954e594` (`computer/Dockerfile`) over factory `3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`, with OpenCode `1520202e332538a28fc93a4d88a54a5a1c13fcc2` (v2.4.4, ELF SHA-256 `f495abc328206cd902b4ee234dfcd62a55748639c79a01be1c3857a23ee499dc`). The n8n-computer layer is `205541721f944ee80b34c96b7efe097f861fe027497229fc351cb7d7a46aa8e9`, built from veoveo-mcp-n8n `64cdcaf5fa448f8b1ab37a34a7c91aa69bc0d91a` (n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, fork `4132d3daa20fd7a5abf73d33058b793f56e8b45b`). Full Computer manifest: `sha256:7fe1f01a179c870530e33f712cc645d321a16092083f52ea3b615a7ca2d71287` |
+| `computer` | Computer version `f6ba7e53092d`, built from the installation at `1577615d50129f31b8b3772926ad76fc1df84697` (`computer/Dockerfile`) over factory `sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`. The OpenCode package comes from `e3dd1a161397501c8414a61ecce3bc289b2c27e4` and reports `v0.0.0-detached-202611021006`. Its ELF SHA-256 is `12ecf4df95d9cdac5fa40f9ab8c4d97375826e09df7fa2afef31476f0cc7ad8c`. The n8n-computer layer `sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0` comes from veoveo-mcp-n8n `630a68b1c738e309016d23bab42a689241904f10` and includes n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, from fork revision `4132d3daa20fd7a5abf73d33058b793f56e8b45b`. Full Computer manifest `sha256:f6df680cb2e1b1e4d4710c69ccaa046b6c47743eb7d0b8a89d3acd8665c27764`. |
 | `factory` | The installation at `74d66b8`, on Rust 1.100.0, trusting the installation's P-384 Lore and storage roots; the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
 | `hub-sdk-cli` | The SDK at `ed2a4f420b88c1eef89ed3b2fc7f730efcb48316`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`, with the SDK's TLS profile on AWS-LC. The deployed Computer template mounts image manifest `sha256:827980b139e0a079c1db8c312bdeeeda03b082913496bb84472e292c3bfab265`. Running Computers keep their recorded version until their owners restart them. |
@@ -155,7 +155,8 @@ other repository, so these provenances are here:
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
 revision is the template's main that these files last took, and the images above name
 their own template revision. Its `veoveo-hub-sdk` revision is the one the deployed Hub
-pins; other servers pin their own.
+pins; other servers pin their own. The `veoveo-mcp-n8n` revision records the source of
+the Computer layer. Team runners follow their service's Lore deployment.
 
 ## Differences from the template
 
@@ -203,14 +204,10 @@ above. Its compiled clients select no deployed image.
 
 ## Native verified skill configuration
 
-The selected OpenCode 2.4.4 Computer build enables the native
-`experimental.mcp_skills` flag in immutable `/etc/computer/opencode.json`. The
-existing Hub-only `skills.approved = ["skill://"]` policy remains scoped to that
-configured server; it gives no approval to another server. Native verification,
-version-bound source approval and unapproved-source per-command gates remain
-active. This Computer selection preserves the existing n8n, factory and
-OpenShell images. The separate SDK CLI image selection updates its mounted
-client; Hub's image is unchanged for caller interoperability qualification.
+The Computer enables native `experimental.mcp_skills` in its immutable
+`/etc/computer/opencode.json`. The `skills.approved = ["skill://"]` policy applies
+only to the configured Hub server. OpenCode verifies skills and requires
+version-bound source approval and per-command approval for unapproved sources.
 
 ## Personal SQLite startup
 
@@ -231,8 +228,8 @@ match the immutable locked images rather than the upstream chart defaults.
 
 ## n8n 3.4.4 Computer
 
-The measured full Computer above uses the native DHI Node executable and the
-self-contained npm tree from its n8n layer, exported at the existing Computer
-paths. The recipe preserves the factory, OpenCode package and mounted Hub CLI
-inputs. Its n8n uses the private writable SQLite temporary directory during native
-migrations; filesystem storage renaming follows n8n's own 3.x startup behavior.
+The Computer uses the native DHI Node executable and self-contained npm tree from
+its n8n layer. At startup, `veoveo-n8n-computer` turns off web search through the
+owner's Assistant settings endpoint in n8n 3.4.4. This satisfies the web search step
+of Assistant setup. Native migrations use the private writable SQLite temporary
+directory. n8n handles filesystem storage renaming during startup.

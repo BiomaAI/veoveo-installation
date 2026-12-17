@@ -34,7 +34,7 @@
     {
       "name": "veoveo-mcp-n8n",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-n8n",
-      "revision": "64cdcaf5fa448f8b1ab37a34a7c91aa69bc0d91a"
+      "revision": "630a68b1c738e309016d23bab42a689241904f10"
     },
     {
       "name": "veoveo-runtime-embedding",
@@ -49,7 +49,7 @@
   ],
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:c3df36f2d92e83ac2c990e1a373891da5f88780db843b68ddd018f6ff056327d",
-    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:7fe1f01a179c870530e33f712cc645d321a16092083f52ea3b615a7ca2d71287",
+    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:f6df680cb2e1b1e4d4710c69ccaa046b6c47743eb7d0b8a89d3acd8665c27764",
     "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:c1b0ff7a6ce1297d64442d7827636001bbb0c56506ae78ddce5ec5488b82c4f8",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:f064aeb5663e98385f25fef111ec8d05b94a78b442cbc91f73781c5975c8c94a",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
@@ -64,6 +64,6 @@
     "openshell-supervisor": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:0438935d3ee46452f06797525443f1861d3bab8168bdc39d1e3cfeb4b2863060",
     "postgres": "registry.veoveo-system.svc.cluster.local:5000/veoveo/postgres@sha256:f2aa7604fd0102195da0a9bc31c9b3f2fd5f6db8bc5b2591d4630fd4f079b935",
     "runtime-embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/runtime-embedding@sha256:3a60c9823983ec7ca35b9e5227061ff2e08f5fb355240b64bff122a6dc17b3e5",
-    "n8n-computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/n8n-computer@sha256:205541721f944ee80b34c96b7efe097f861fe027497229fc351cb7d7a46aa8e9"
+    "n8n-computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/n8n-computer@sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0"
   }
 }
