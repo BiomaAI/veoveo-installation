@@ -8,6 +8,9 @@ verbatim, and the installer (`installer/`) is the template's but for its reposit
 from the template. The deployed component lock is updated only after the installer
 applies the reviewed change.
 
+Bioma adopts the Computer startup check for the Hub URL and credential reference
+from template commit [6923653](https://github.com/VeoveoAI/veoveo-template-installation/commit/69236535cabc99ae59436b2949e61b16c94accd7).
+
 ## Placement
 
 - One Linux amd64 node (Ubuntu 24.04.5) running K3s `v1.36.5+k3s1`.
