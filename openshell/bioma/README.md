@@ -82,8 +82,11 @@ preserve all other grants. If the exact grant already exists, keep it once.
 
 - Hub, plus Artifact, Media, Embedding and console in `vv-services`.
 - Media runs against WaveSpeed: its API key is the `vv-media-generation` provider's credential, bound to `api.wavespeed.ai`, and its webhook
-  secret is in Media's `provider.env`. Runs complete by WaveSpeed's signed webhooks, through the tunnel's one Media route, and each one bills
-  the account. The template keeps its synthetic fixture.
+  secret is in Media's `provider.env`. `MEDIA_COMPLETION=webhook` sends WaveSpeed's
+  signed callbacks through Hub and each run bills the account. The template keeps
+  its synthetic fixture. Retire Bioma's direct Media tunnel route and native
+  exposure after qualifying Hub-routed delivery and settling operations that used
+  the direct route.
 - Time is not an installed service.
 - USD is not an installed service. It runs as a factory instance from its own Lore repository,
   `veoveo-mcp-usd`, whose image opts in to the GPU, and the Lore repository `usd-demo` holds its scenes.
