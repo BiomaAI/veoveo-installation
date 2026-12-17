@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Computers retry startup when the Hub credential is temporarily unavailable.
-The n8n Assistant finishes setup automatically."""
+Use veoveo for Hub tools, Factory status and Lore repositories from your Computer.
+The command uses your Computer's existing sign-in to list and call tools, and to clone, edit and publish Lore repositories you can access."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"

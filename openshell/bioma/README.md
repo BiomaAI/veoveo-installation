@@ -96,9 +96,9 @@ preserve all other grants. If the exact grant already exists, keep it once.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` describes startup recovery
-  when the Hub credential is temporarily unavailable and automatic setup of the n8n
-  Assistant. The mounted Hub command-line client uses rmcp 3.12.1.
+- `computer-v1`'s `release_note` in `installation.toml` describes the mounted
+  `veoveo` command for Hub tools, Factory status and native Lore. It uses the
+  Computer owner's existing sign-in.
 
 ## Cryptography
 
