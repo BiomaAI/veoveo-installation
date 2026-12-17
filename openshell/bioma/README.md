@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `5eb92cd997b2dad06238c24ec6c1886668fb80bc`. The shared files carry Bioma's values in
+at `3d0595f7f985a7f7b8070df4c194b08111795a26`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs
@@ -150,12 +150,12 @@ other repository, so these provenances are here:
 | `computer` | Computer version `f6ba7e53092d`, built from the installation at `1577615d50129f31b8b3772926ad76fc1df84697` (`computer/Dockerfile`) over factory `sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`. The OpenCode package comes from `e3dd1a161397501c8414a61ecce3bc289b2c27e4` and reports `v0.0.0-detached-202611021006`. Its ELF SHA-256 is `12ecf4df95d9cdac5fa40f9ab8c4d97375826e09df7fa2afef31476f0cc7ad8c`. The n8n-computer layer `sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0` comes from veoveo-mcp-n8n `630a68b1c738e309016d23bab42a689241904f10` and includes n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, from fork revision `4132d3daa20fd7a5abf73d33058b793f56e8b45b`. Full Computer manifest `sha256:f6df680cb2e1b1e4d4710c69ccaa046b6c47743eb7d0b8a89d3acd8665c27764`. |
 | `factory` | The installation at `74d66b8`, on Rust 1.100.0, trusting the installation's P-384 Lore and storage roots; the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
-| `hub-sdk-cli` | The SDK at `ed2a4f420b88c1eef89ed3b2fc7f730efcb48316`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`, with the SDK's TLS profile on AWS-LC. The deployed Computer template mounts image manifest `sha256:827980b139e0a079c1db8c312bdeeeda03b082913496bb84472e292c3bfab265`. Running Computers keep their recorded version until their owners restart them. |
+| `hub-sdk-cli` | The SDK at `26635e251c6bc8d6ca668c76f329a7d7b25feaa0`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`. The Computer template mounts the `veoveo` executable with embedded Lore from image manifest `sha256:d8ca97b78be3f415b64cf24a5d962254fe3ca383e92ccca905936235671a2141`. Running Computers keep their recorded version until their owners restart them. |
 
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
-revision is the template's main that these files last took, and the images above name
-their own template revision. Its `veoveo-hub-sdk` revision is the one the deployed Hub
-pins; other servers pin their own. The `veoveo-mcp-n8n` revision records the source of
+revision identifies the template source these files follow. Its `veoveo-hub-sdk` revision
+is the SDK that the deployed Hub links. The mounted CLI has its own source revision
+in the table above. The `veoveo-mcp-n8n` revision records the source of
 the Computer layer. Team runners follow their service's Lore deployment.
 
 ## Differences from the template
@@ -199,7 +199,7 @@ WaveSpeed. The Keycloak alternative's files are left out because Bioma uses Entr
 `openshell/providers/keycloak-hub-native-control.example.yaml` and the Keycloak
 examples in `identity/`.
 
-The installer is the template's at `5eb92cd`, with the repository-test differences
+The installer is the template's at `3d0595f`, with the repository-test differences
 above. Its compiled clients select no deployed image.
 
 ## Native verified skill configuration
