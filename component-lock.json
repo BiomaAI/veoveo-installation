@@ -44,18 +44,18 @@
     {
       "name": "veoveo-template-installation",
       "repository": "https://github.com/VeoveoAI/veoveo-template-installation",
-      "revision": "3d0595f7f985a7f7b8070df4c194b08111795a26"
+      "revision": "40f8fde456d5199534e6b738ddcad7d65567d655"
     }
   ],
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:c3df36f2d92e83ac2c990e1a373891da5f88780db843b68ddd018f6ff056327d",
-    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:f6df680cb2e1b1e4d4710c69ccaa046b6c47743eb7d0b8a89d3acd8665c27764",
+    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:9c4ec9b23e687d7036b82f42b07fda48e17704cebda738ba689563a2123bc73b",
     "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:c1b0ff7a6ce1297d64442d7827636001bbb0c56506ae78ddce5ec5488b82c4f8",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:f064aeb5663e98385f25fef111ec8d05b94a78b442cbc91f73781c5975c8c94a",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
     "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:21d0bf1dcde6cb68109ffca839814098639dd7f52eba3ebc65d288ec56d579b3",
-    "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:d8ca97b78be3f415b64cf24a5d962254fe3ca383e92ccca905936235671a2141",
+    "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:1f7d0b4292c9f3a7bcf5992acbe2e24deb39dddee4620a5f4e0c5467678baef1",
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "media": "registry.veoveo-system.svc.cluster.local:5000/veoveo/media@sha256:2bbc4403b31ea8a374fab3193b29d9c6bd8f220cfddc98f6586d8450d534d5f9",
