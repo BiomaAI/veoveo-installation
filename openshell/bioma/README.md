@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `0d83b0733f556ddf45a5b0c257f77ea6acbf5995`. The shared files carry Bioma's values in
+at `956e66e3e2a30480456848f6b305cf0af2f21dcb`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs
@@ -40,8 +40,8 @@ from template commit [6923653](https://github.com/VeoveoAI/veoveo-template-insta
   `/artifacts/` on that host.
 - The tunnel is Bioma's existing remotely managed Cloudflare tunnel. Its routes live
   in Cloudflare. [tunnel-routes.yaml](../../kubernetes/tunnel-routes.yaml) records
-  them for the Bioma host. The routes held in Cloudflare were read back for this
-  revision, at the tunnel's version 12.
+  them for the Bioma host at version 13. `/artifacts/` precedes Hub's public
+  host route, and the two wildcard routes reach Hub's `apps` service.
 - The content domain is `veoveo-bioma.space`, another registrable domain from Hub's, so
   a browser sends none of Hub's or an App's cookies there. Its wildcard route goes to
   Hub's `apps` service, set through the API, and its zone bypasses the edge cache and
@@ -84,9 +84,8 @@ preserve all other grants. If the exact grant already exists, keep it once.
 - Media runs against WaveSpeed: its API key is the `vv-media-generation` provider's credential, bound to `api.wavespeed.ai`, and its webhook
   secret is in Media's `provider.env`. `MEDIA_COMPLETION=webhook` sends WaveSpeed's
   signed callbacks through Hub and each run bills the account. The template keeps
-  its synthetic fixture. Retire Bioma's direct Media tunnel route and native
-  exposure after qualifying Hub-routed delivery and settling operations that used
-  the direct route.
+  its synthetic fixture. Hub routes callbacks to the registered Media deployment
+  through its public base. Media uses its built-in registration key directory.
 - Time is not an installed service.
 - USD is not an installed service. It runs as a factory instance from its own Lore repository,
   `veoveo-mcp-usd`, whose image opts in to the GPU, and the Lore repository `usd-demo` holds its scenes.
@@ -179,7 +178,7 @@ Besides placeholder values, these files differ from the template:
 | `installer/tests/repository.rs` | Leaves out the two tests that read the Keycloak alternative's seed, Hub policy and native-control profile | Those files are left out of this repository (below) |
 | `installation.toml`, `kubernetes/openshell.values.yaml`, `tunnel-routes.yaml`, `identity/README.md` | The Keycloak alternative's comments, commented step and route, and the identity guide's section on it, are left out; links to it point to the template at `5eb92cd` | Bioma uses Entra. [DESIGN.md](../../DESIGN.md), verbatim, still links to the Keycloak realm example and that section, which resolve in the template |
 | `kubernetes/openshell.values.yaml` | Its header names the OpenShell source of the images the lock names | The template's header names its own earlier revisions |
-| `kubernetes/tunnel-routes.yaml`, `edge-routes.yaml` | Record Bioma's routes as Cloudflare holds them: Media's route before `/artifacts/`, and the docs' Workers route with no Access application | They record Cloudflare's state; the two first routes match disjoint paths |
+| `kubernetes/tunnel-routes.yaml`, `edge-routes.yaml` | Record Bioma's routes as Cloudflare holds them, including the docs' Workers route with no Access application | `/artifacts/` precedes Hub's host route. Provider callbacks reach Hub's registered public routes, with no separate Media exposure |
 | `kubernetes/hub-config-pvc.yaml`, `postgres-client-ca.yaml`, `seed-service-configs.yaml` | The copy-image markers name the pinned `debian:trixie-slim` copy utility | These values are rendered here; the utility is third-party, pinned at its upstream registry, so the lock does not name it |
 | Comments and sentences that say to render the host, image or gateway ID (`kubernetes/README.md`, `WORKLOADS.md`, `lore.toml`, `openshell.values.yaml`, `embedding-storage.yaml`, `postgres.yaml`, `seed-service-configs.yaml`, `tunnel-routes.yaml`, `policies/console.yaml`, `policies/factory-base.yaml`, `openshell/providers/factory-lore.yaml`, `factory-registration.yaml`, `lore.yaml`) | Reworded | These values are already rendered here |
 | `README.md`, `AGENTS.md` | Describe this repository | Bioma's repository, not the template |
