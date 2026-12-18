@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `f729c9e72a5b6d43121f4fef8673f404455b5433`. The shared files carry Bioma's values in
+at `7538c1ff2fc7cdc154d24c80e9cc38f00d24d3c7`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs
@@ -156,7 +156,9 @@ other repository, so these provenances are here:
 
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
 revision identifies the template source these files follow. Its `veoveo-hub-sdk` revision
-is the SDK that the deployed Hub links. The mounted CLI has its own source revision
+is the SDK that the deployed Hub links. Console declares its own SDK dependency
+in its [workspace manifest](https://github.com/VeoveoAI/veoveo-mcp-console/blob/main/Cargo.toml).
+The mounted CLI has its own source revision
 in the table above. The `veoveo-mcp-n8n` revision records the source of
 the Computer layer. Team runners follow their service's Lore deployment.
 
