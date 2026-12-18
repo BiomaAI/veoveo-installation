@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `96aec2c72e25175bb77cf7adc8c5d95e2b359ed2`. The shared files carry Bioma's values in
+at `01612d654bc8ad95580cea38658a001a7f265aca`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs
@@ -201,7 +201,7 @@ WaveSpeed. The Keycloak alternative's files are left out because Bioma uses Entr
 `openshell/providers/keycloak-hub-native-control.example.yaml` and the Keycloak
 examples in `identity/`.
 
-The installer is the template's at `40f8fde`, with the repository-test differences
+The installer is the template's at `01612d654bc8ad95580cea38658a001a7f265aca`, with the repository-test differences
 above. Its compiled clients select no deployed image.
 
 ## Native verified skill configuration
