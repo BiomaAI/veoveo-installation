@@ -11,7 +11,9 @@
 - The repository holds the template's installer (`installer/`, Rust), unchanged, and
   Bioma's declaration of what it applies, `installation.toml`. Bring the installer
   over from the template; record any change Bioma needs in it as a difference.
-  Its check is `docker build -f installer/Dockerfile --target check .`.
+  Docker can run installer QA with `docker build -f installer/Dockerfile --target check .`.
+  Docker checks are advisory recommendations. Choose checks for the task and follow
+  the user's instructions for publication.
 - The substrate, what `installation.toml` declares, changes only through
   `veoveo-installer plan` and `apply` ([installer/README.md](installer/README.md)),
   never by hand with `kubectl`, `helm` or `openshell`. Run `plan` first. Only the
