@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Run veoveo by name from a Computer terminal.
-The login shell can find the mounted command for Hub tools, Factory status and Lore using your Computer's existing sign-in."""
+Check your Hub and Lore connections from the terminal.
+Run veoveo doctor --all in a checkout or veoveo doctor --all --repository <name> from anywhere. Agents can use --non-interactive --json --timeout <seconds> for commands with a time limit. If Factory takes too long after a successful push, veoveo lore push --wait reports the accepted revision."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"

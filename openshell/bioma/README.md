@@ -99,8 +99,8 @@ preserve all other grants. If the exact grant already exists, keep it once.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
 - `computer-v1`'s `release_note` in `installation.toml` describes the mounted
-  `veoveo` command for Hub tools, Factory status and native Lore. It uses the
-  Computer owner's existing sign-in.
+  `veoveo` command's full diagnostics, bounded noninteractive commands and exact
+  native Lore push receipts. It uses the Computer owner's existing sign-in.
 
 ## Cryptography
 
@@ -152,7 +152,7 @@ other repository, so these provenances are here:
 | `computer` | The image was built from the installation at `99ad806c2a4090aa2ba40d539054d591add30311` (`computer/Dockerfile`) over factory `sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`. The OpenCode package comes from `e3dd1a161397501c8414a61ecce3bc289b2c27e4` and reports `v0.0.0-detached-202611021006`. Its ELF SHA-256 is `12ecf4df95d9cdac5fa40f9ab8c4d97375826e09df7fa2afef31476f0cc7ad8c`. The n8n-computer layer `sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0` comes from veoveo-mcp-n8n `630a68b1c738e309016d23bab42a689241904f10` and includes n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, from fork revision `4132d3daa20fd7a5abf73d33058b793f56e8b45b`. Full Computer manifest `sha256:9c4ec9b23e687d7036b82f42b07fda48e17704cebda738ba689563a2123bc73b`. The image links `/usr/local/bin/veoveo` to the separately mounted CLI executable. |
 | `factory` | The installation at `74d66b8`, on Rust 1.100.0, trusting the installation's P-384 Lore and storage roots; the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
-| `hub-sdk-cli` | The SDK at `6738e1c22f14fcd019b1fe5f0f9f7f89a0056cf0`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`. The Computer template mounts the `veoveo` executable with embedded Lore from image manifest `sha256:1f7d0b4292c9f3a7bcf5992acbe2e24deb39dddee4620a5f4e0c5467678baef1`. Running Computers keep their recorded version until their owners restart them. |
+| `hub-sdk-cli` | The SDK at `094671080cbd7a820e8399c43cf31284b40a30f9`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`. The Computer template mounts the `veoveo` executable with embedded Lore from image manifest `sha256:39fc5f64ba9c9a4901d48c5c8f5d3a7872a7c48fceae4ef1cad351d0b83b9055`. Running Computers keep their recorded version until their owners restart them. |
 
 The lock's revisions are Bioma's own, not the template's. Its `veoveo-template-installation`
 revision identifies the template source these files follow. Its `veoveo-hub-sdk` revision
@@ -168,7 +168,7 @@ Besides placeholder values, these files differ from the template:
 |---|---|---|
 | `installation.toml`, `kubernetes/policies/media.yaml`, `openshell/providers/media-generation.yaml`, `component-lock.json` | Media runs against WaveSpeed, with no `media-provider` sandbox, policy, claim or image | Bioma generates real media |
 | `component-lock.json` | Names Bioma's deployed revisions and images, the template's own revision, and no Time | The lock is what Bioma runs. Time is not installed |
-| `installation.toml` | The Computer version's release note describes package Skills in the mounted Hub command-line client | Owners can see what the version adds before they restart their Computer |
+| `installation.toml` | The Computer version's release note describes the mounted CLI diagnostics, deadlines and exact Lore push receipts | Owners can see what the version adds before they restart their Computer |
 | `installation.toml` | Cilium's values add `openshell/bioma/kubernetes/cilium-node.values.yaml` | Bioma keeps its node override in this repository |
 | `component-lock.json`, `kubernetes/lore.yaml`, `installer/tests/repository.rs` | The Lore server runs its own image, `@image:lore-server@`, which the installer's test lock names too | `lore` is mounted in Computers and factories, so a new digest there would change their templates. The server's change is to its HTTP files only, and gRPC is the same |
 | `installation.toml`, `openshell/providers/factory-model.yaml`, `factory-strict-probe.yaml`, `kubernetes/hub.example.json` | The `profiles` step also imports `vv-factory-model` (DeepInfra's chat completions), `vv-factory-strict-probe` (a dummy credential strictly bound to an echo route) and the template's `vv-factory-map-tiles`, and the seed's `factory.providers` grants each to repositories by ID | The grantable providers Bioma's factory servers use: a server that calls a model, the strict-binding probe of the provider probe repository, and the Earth server's Map Tiles. The template names `vv-factory-model` in its design but ships no profile for it |
