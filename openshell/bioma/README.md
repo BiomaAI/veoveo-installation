@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `bb3ab33d9cfa58ede5cca393bfab7ec0867c75bb`. The shared files carry Bioma's values in
+at `f05189be53283839b3bb432d7cfbe881a6cb99a1`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs
@@ -98,9 +98,27 @@ preserve all other grants. If the exact grant already exists, keep it once.
 - Computers use the template's DeepInfra model provider.
 - Hub's `computers.skills` are the template's
   [computer/skills/](../../computer/skills/).
-- `computer-v1`'s `release_note` in `installation.toml` describes the mounted
-  `veoveo` command's full diagnostics, bounded noninteractive commands and exact
-  native Lore push receipts. It uses the Computer owner's existing sign-in.
+- The Computer uses the template's release note about finding and editing shared n8n workflows.
+
+## Sharing n8n workflows
+
+Bioma uses two top-level Lore links on the n8n server’s main branch to show how people
+can choose what to share. Open [n8n Overview](https://veoveo.bioma.ai/apps/n8n/overview)
+to see the repositories you can access.
+
+| Example link | What to try |
+|---|---|
+| `workflow-lab` | Edit `hello-run` in your Computer and push an experiment to this repository. |
+| `shared-library` | Open the reusable `hello-run` example here. It has its own history and stays unchanged when someone pushes to the lab. |
+
+The two workflows have the same name. A caller chooses a copy with
+`n8n__workflow-lab__run` or `n8n__shared-library__run`. The repositories can have
+different readers, writers and provider grants. The names describe this example.
+To organize work differently, change the links on the parent branch in Lore.
+Renaming a link changes its tool names and resource addresses. Check callers and
+published webhook URLs when changing a name. The native Lore catalog keeps each
+repository’s original name. The installed registry has no repository rename operation.
+A link can have a different name without changing the repository ID or its grants.
 
 ## Cryptography
 
@@ -149,7 +167,7 @@ other repository, so these provenances are here:
 | `lore` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `lore-server` | Lore 0.15.0-45, source `0dd05f515dca206f8b034dd3c02a8f5c1347243a`, immutable image `registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157`; it serves and verifies on the platform's TLS profile and verifies the Hub's ML-DSA-87 tokens, and explicit repository-ID discovery uses the requested partition for supplied access-only credentials |
 | `file-viewer` | `@file-viewer/web-full` 3.3.3 and its assets, unmodified, with [FileViewer.Dockerfile](../../factory/FileViewer.Dockerfile). Only Hub mounts it. Its own source is Apache-2.0, its DWG, DWF and DWFx engine AGPL-3.0-only and its LibreDWG bindings GPL-3.0-only; their notices and source link stay in the image |
-| `computer` | The image was built from the installation at `99ad806c2a4090aa2ba40d539054d591add30311` (`computer/Dockerfile`) over factory `sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`. The OpenCode package comes from `e3dd1a161397501c8414a61ecce3bc289b2c27e4` and reports `v0.0.0-detached-202611021006`. Its ELF SHA-256 is `12ecf4df95d9cdac5fa40f9ab8c4d97375826e09df7fa2afef31476f0cc7ad8c`. The n8n-computer layer `sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0` comes from veoveo-mcp-n8n `630a68b1c738e309016d23bab42a689241904f10` and includes n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, from fork revision `4132d3daa20fd7a5abf73d33058b793f56e8b45b`. Full Computer manifest `sha256:9c4ec9b23e687d7036b82f42b07fda48e17704cebda738ba689563a2123bc73b`. The image links `/usr/local/bin/veoveo` to the separately mounted CLI executable. |
+| `computer` | The image was built from the installation at `5b6373d3ac855b4842e1dc1e78565c9c8986080e` (`computer/Dockerfile`) over factory `sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4`. The OpenCode package comes from `e3dd1a161397501c8414a61ecce3bc289b2c27e4` and reports `v0.0.0-detached-202611021006`. Its ELF SHA-256 is `12ecf4df95d9cdac5fa40f9ab8c4d97375826e09df7fa2afef31476f0cc7ad8c`. The n8n-computer layer `sha256:c69c1f8a58de592bb1ade19b04b416de5d8841c41870adfc926584c3583cf299` comes from veoveo-mcp-n8n `fd9b665024adcde04a67395dd67888fd09916fab` and includes n8n 3.4.4 on Node.js 26.13.1 and npm 11.21.3, from fork revision `4132d3daa20fd7a5abf73d33058b793f56e8b45b`. Full Computer manifest `sha256:9dd0588023721566a91f358656061fb37efc17a985f18713550be500872ea9a3`. The image links `/usr/local/bin/veoveo` to the separately mounted CLI executable. |
 | `factory` | The installation at `74d66b8`, on Rust 1.100.0, trusting the installation's P-384 Lore and storage roots; the base of the `computer` image; no workload runs it directly |
 | `postgres` | The template at `d5f5a26e78c602037fab9eaf792f06d061bd8c75`: PostgreSQL 19.0 with pgvector 0.8.7 and PostGIS 3.7.0 |
 | `hub-sdk-cli` | The SDK at `094671080cbd7a820e8399c43cf31284b40a30f9`, on rmcp 3.12.1 and Rust 1.100.0, target `cli`. The Computer template mounts the `veoveo` executable with embedded Lore from image manifest `sha256:39fc5f64ba9c9a4901d48c5c8f5d3a7872a7c48fceae4ef1cad351d0b83b9055`. Running Computers keep their recorded version until their owners restart them. |
@@ -160,7 +178,7 @@ is the SDK that the deployed Hub links. Console declares its own SDK dependency
 in its [workspace manifest](https://github.com/VeoveoAI/veoveo-mcp-console/blob/main/Cargo.toml).
 The mounted CLI has its own source revision
 in the table above. The `veoveo-mcp-n8n` revision records the source of
-the Computer layer. Team runners follow their service's Lore deployment.
+the Computer layer. Workflow runners follow the n8n parent branch and each Lore link's tracked branch.
 
 ## Differences from the template
 

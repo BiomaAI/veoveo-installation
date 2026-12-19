@@ -14,7 +14,7 @@
     {
       "name": "veoveo-mcp-console",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-console",
-      "revision": "637eb5748211b7b7c083dd1fba3688e912c3c317"
+      "revision": "58f6284e087c01a384dc892866c204dd17ff5909"
     },
     {
       "name": "veoveo-mcp-artifact",
@@ -34,7 +34,7 @@
     {
       "name": "veoveo-mcp-n8n",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-n8n",
-      "revision": "630a68b1c738e309016d23bab42a689241904f10"
+      "revision": "fd9b665024adcde04a67395dd67888fd09916fab"
     },
     {
       "name": "veoveo-runtime-embedding",
@@ -44,13 +44,13 @@
     {
       "name": "veoveo-template-installation",
       "repository": "https://github.com/VeoveoAI/veoveo-template-installation",
-      "revision": "bb3ab33d9cfa58ede5cca393bfab7ec0867c75bb"
+      "revision": "f05189be53283839b3bb432d7cfbe881a6cb99a1"
     }
   ],
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:d025e1915b5bcd2f43c914aad17109b4e16e2ad98065268649365651ef9cee65",
-    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:9c4ec9b23e687d7036b82f42b07fda48e17704cebda738ba689563a2123bc73b",
-    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:48f1d2aa7dedd51506d2e4c960f5bbb3cfb04b8f61f7d1cdff60f07e92496cad",
+    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:9dd0588023721566a91f358656061fb37efc17a985f18713550be500872ea9a3",
+    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:cceceb11b506dcb56b85c1cae8be9a735a604810d75f0cd242fb4c547d6b4d79",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:f064aeb5663e98385f25fef111ec8d05b94a78b442cbc91f73781c5975c8c94a",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
@@ -64,6 +64,6 @@
     "openshell-supervisor": "registry.veoveo-system.svc.cluster.local:5000/veoveo/openshell/supervisor@sha256:0438935d3ee46452f06797525443f1861d3bab8168bdc39d1e3cfeb4b2863060",
     "postgres": "registry.veoveo-system.svc.cluster.local:5000/veoveo/postgres@sha256:f2aa7604fd0102195da0a9bc31c9b3f2fd5f6db8bc5b2591d4630fd4f079b935",
     "runtime-embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/runtime-embedding@sha256:3a60c9823983ec7ca35b9e5227061ff2e08f5fb355240b64bff122a6dc17b3e5",
-    "n8n-computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/n8n-computer@sha256:35f88bd3dc1ff01efe8808dfe1063e6d0abf68060701e0913688abcb5dc8bda0"
+    "n8n-computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/n8n-computer@sha256:c69c1f8a58de592bb1ade19b04b416de5d8841c41870adfc926584c3583cf299"
   }
 }
