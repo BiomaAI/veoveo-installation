@@ -1,7 +1,7 @@
 # Bioma's selections
 
 This repository follows [veoveo-template-installation](https://github.com/VeoveoAI/veoveo-template-installation)
-at `f05189be53283839b3bb432d7cfbe881a6cb99a1`. The shared files carry Bioma's values in
+at `55ba79a89a8da6893013e88ad13e6a4e85fe1c77`. The shared files carry Bioma's values in
 place of the template's placeholders, [DESIGN.md](../../DESIGN.md) is the template's,
 verbatim, and the installer (`installer/`) is the template's but for its repository test
 (below). This page lists what Bioma selected and every other place where a file differs

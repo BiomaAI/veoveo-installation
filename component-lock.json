@@ -4,12 +4,12 @@
     {
       "name": "veoveo-hub",
       "repository": "https://github.com/VeoveoAI/veoveo-hub",
-      "revision": "71a1604f0a31ef69a45990f3c466cdbbf154586d"
+      "revision": "8eacec778971ae43e042e093dd760b94ba31a93d"
     },
     {
       "name": "veoveo-hub-sdk",
       "repository": "https://github.com/VeoveoAI/veoveo-hub-sdk",
-      "revision": "5b7717bd6ea6155e0bafae84b0372402388fa7fb"
+      "revision": "92a2990d5036cc25e4f6a392a3d58b7762c27494"
     },
     {
       "name": "veoveo-mcp-console",
@@ -44,7 +44,7 @@
     {
       "name": "veoveo-template-installation",
       "repository": "https://github.com/VeoveoAI/veoveo-template-installation",
-      "revision": "f05189be53283839b3bb432d7cfbe881a6cb99a1"
+      "revision": "55ba79a89a8da6893013e88ad13e6a4e85fe1c77"
     }
   ],
   "images": {
@@ -54,7 +54,7 @@
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:f064aeb5663e98385f25fef111ec8d05b94a78b442cbc91f73781c5975c8c94a",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
-    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:2b42ed430890d64e87d17cf3d14175058cb9283a6dcc43b7cc5fe86092181d36",
+    "hub": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub@sha256:1cffb9bfe84b4e66078a14c823c8e363e80eb735abb1b7d72bcf77c720abaa4f",
     "hub-sdk-cli": "registry.veoveo-system.svc.cluster.local:5000/veoveo/hub-sdk-cli@sha256:39fc5f64ba9c9a4901d48c5c8f5d3a7872a7c48fceae4ef1cad351d0b83b9055",
     "lore": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
     "lore-server": "registry.veoveo-system.svc.cluster.local:5000/veoveo/lore@sha256:15b33a13caf89df7b5280c7feeceaf9615132952b22c028f259a441a5e3d0157",
