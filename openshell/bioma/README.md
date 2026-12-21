@@ -11,9 +11,9 @@ applies the reviewed change.
 Bioma adopts the Computer startup check for the Hub URL and credential reference
 from template commit [6923653](https://github.com/VeoveoAI/veoveo-template-installation/commit/69236535cabc99ae59436b2949e61b16c94accd7).
 
-Bioma adopts the caller-bound Factory read for Hub's selected MCP sources
-from template commit [fb98186](https://github.com/VeoveoAI/veoveo-template-installation/commit/fb9818685b9f8382bd9f897cc5113e12fdc40d98).
-The template and this installation use the same read-only rule.
+The Factory MCP endpoint and caller-bound native read policy follow
+[template commit a5de67f](https://github.com/VeoveoAI/veoveo-template-installation/commit/a5de67f735f80e4fb995241e40a167afe0edbc29).
+The deployed component lock remains tied to the installed releases.
 
 ## Placement
 
@@ -198,7 +198,6 @@ Besides placeholder values, these files differ from the template:
 | `installation.toml`, `openshell/providers/factory-model.yaml`, `factory-strict-probe.yaml`, `kubernetes/hub.example.json` | The `profiles` step also imports `vv-factory-model` (DeepInfra's chat completions), `vv-factory-strict-probe` (a dummy credential strictly bound to an echo route) and the template's `vv-factory-map-tiles`, and the seed's `factory.providers` grants each to repositories by ID | The grantable providers Bioma's factory servers use: a server that calls a model, the strict-binding probe of the provider probe repository, and the Earth server's Map Tiles. The template names `vv-factory-model` in its design but ships no profile for it |
 | `kubernetes/hub.example.json` | The existing `vv-factory-map-tiles` profile is granted to the deployed Earth repository and the previously granted repository | Earth can open billable map sessions and use place search through the installation's existing credential. Factory picks up the grant with the repository's next push |
 | `identity/entra.example.json` | Defines the exact billed read role `earth-viewer` and seeds its tenant users grant | Signed-in users in the reference tenant can open Earth and use map and place reads |
-| `kubernetes/policies/factory-base.yaml` | Adds `hub_mcp`: Hub's `/mcp/*` on its host, every known MCP method, for programs under `/sandbox/src` | A factory server calls other servers through Hub's MCP endpoint with the token Hub's exchange issued for its Task, which names the caller's profile; Hub authorizes each call. The template's base policy has no rule for Hub's MCP endpoint |
 | `kubernetes/policies/media.yaml` | Follows the template's exact Media Artifact and Embedding MCP allowlist on both profiles, with Bioma's Hub origin | Media's Task-bound index preparation and caller-bound knowledge queries require `embedding__embed` |
 | `installer/tests/repository.rs` | Leaves out the two tests that read the Keycloak alternative's seed, Hub policy and native-control profile | Those files are left out of this repository (below) |
 | `installation.toml`, `kubernetes/openshell.values.yaml`, `tunnel-routes.yaml`, `identity/README.md` | The Keycloak alternative's comments, commented step and route, and the identity guide's section on it, are left out; links to it point to the template at `5eb92cd` | Bioma uses Entra. [DESIGN.md](../../DESIGN.md), verbatim, still links to the Keycloak realm example and that section, which resolve in the template |
