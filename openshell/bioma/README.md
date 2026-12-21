@@ -11,6 +11,10 @@ applies the reviewed change.
 Bioma adopts the Computer startup check for the Hub URL and credential reference
 from template commit [6923653](https://github.com/VeoveoAI/veoveo-template-installation/commit/69236535cabc99ae59436b2949e61b16c94accd7).
 
+Bioma adopts the caller-bound Factory read for Hub's selected MCP sources
+from template commit [fb98186](https://github.com/VeoveoAI/veoveo-template-installation/commit/fb9818685b9f8382bd9f897cc5113e12fdc40d98).
+The template and this installation use the same read-only rule.
+
 ## Placement
 
 - One Linux amd64 node (Ubuntu 24.04.5) running K3s `v1.36.5+k3s1`.
