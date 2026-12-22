@@ -8,6 +8,11 @@ verbatim, and the installer (`installer/`) is the template's but for its reposit
 from the template. The deployed component lock is updated only after the installer
 applies the reviewed change.
 
+Bioma uses the gateway readiness checks and explicit start of stopped
+platform sandboxes from [template commit 81f747d](https://github.com/VeoveoAI/veoveo-template-installation/commit/81f747d9289c9636af0155c57f4e11fc54547a77).
+The `hub` and `platform-servers` steps cover installation sandboxes.
+Factory instances are separate and retain the revisions assigned by Hub.
+
 Bioma adopts the Computer startup check for the Hub URL and credential reference
 from template commit [6923653](https://github.com/VeoveoAI/veoveo-template-installation/commit/69236535cabc99ae59436b2949e61b16c94accd7).
 
