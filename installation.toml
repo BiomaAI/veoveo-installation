@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Find shared n8n workflows by repository.
-Open the n8n Overview to see the Lore links you can access. Choose Edit in my Computer to work on a private draft. Push to the linked repository to share your changes."""
+Edit the selected n8n workflow link and branch.
+The editor checks the link and your local checkout before saving. If the link changed, your existing work stays in place. You can still open healthy links while others are unavailable."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
