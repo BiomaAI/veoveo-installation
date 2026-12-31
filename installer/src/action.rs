@@ -45,6 +45,7 @@ pub enum Action {
     },
     /// Start the existing stopped sandbox only after an explicit operator request.
     StartSandbox {
+        timed_out_attempt: Option<String>,
         workspace: String,
         name: String,
         id: String,

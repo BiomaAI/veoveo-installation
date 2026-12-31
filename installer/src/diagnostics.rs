@@ -72,6 +72,7 @@ pub enum Code {
     DifferencesAndUnreadable,
     NotReady,
     RuntimeTerminated,
+    StartupTimedOut,
     Stopped,
     DiskPressure,
     MemoryPressure,
@@ -103,7 +104,7 @@ impl Code {
             Self::InsufficientCapacity | Self::DiskPressure => {
                 "Provide sufficient available capacity before starting the planned work."
             }
-            Self::RuntimeTerminated | Self::Stopped => {
+            Self::RuntimeTerminated | Self::Stopped | Self::StartupTimedOut => {
                 "Review the scoped installation plan. If the sandbox should run, use recover --step <step> --start-stopped."
             }
             Self::NotReady | Self::MemoryPressure | Self::PidPressure | Self::Unhealthy => {

@@ -774,12 +774,13 @@ impl Gateway {
         name: &str,
         id: &str,
         spec: &proto::SandboxSpec,
+        timed_out_attempt: Option<&str>,
     ) -> Result<()> {
         let live = self
             .sandbox(workspace, name)
             .await?
             .context("sandbox disappeared before recovery")?;
-        verify_stopped(&live, id, spec)?;
+        verify_stopped(&live, id, spec, timed_out_attempt)?;
         self.start_and_wait(workspace, name).await
     }
 
@@ -1344,12 +1345,24 @@ fn value_to_json(value: &prost_types::Value) -> Value {
 
 /// Only the gateway phase distinguishes a stopped sandbox from a suspended one.
 /// OpenShell owns scheduled retries and canonical process results.
+fn timed_out_attempt(live: &proto::Sandbox) -> Option<&str> {
+    let status = live.status.as_ref()?;
+    let record = status.provisioning.as_ref()?;
+    (status.phase() == proto::SandboxPhase::Error
+        && !record.attempt_id.is_empty()
+        && record.timeout_time.is_some()
+        && record.cleanup_completed_time.is_some()
+        && record.cleanup_retry_time.is_none()
+        && !record.driver_operation_pending)
+        .then_some(record.attempt_id.as_str())
+}
+
 fn lost_runtime(live: &proto::Sandbox) -> bool {
     live.spec
         .as_ref()
         .is_some_and(|spec| spec.restart_policy() == proto::SandboxRestartPolicy::Always)
         && live.status.as_ref().is_some_and(|status| {
-            status.phase() == proto::SandboxPhase::Stopped
+            (status.phase() == proto::SandboxPhase::Stopped || timed_out_attempt(live).is_some())
                 && status.next_restart_time.is_none()
                 && status.exit_code.is_none()
         })
@@ -1361,6 +1374,7 @@ pub(crate) fn runtime_code(live: &proto::Sandbox) -> Code {
     };
     match status.phase() {
         proto::SandboxPhase::Ready => Code::Ok,
+        proto::SandboxPhase::Error if lost_runtime(live) => Code::StartupTimedOut,
         proto::SandboxPhase::Stopped
             if status.conditions.iter().any(|condition| {
                 condition.r#type == "Ready"
@@ -1380,17 +1394,26 @@ fn start_item(live: &proto::Sandbox, workspace: &str, name: &str) -> Item {
     let Some(metadata) = live.metadata.as_ref().filter(|meta| !meta.id.is_empty()) else {
         return Item::unread(subject, "missing sandbox identity");
     };
-    let reason = if runtime_code(live) == Code::RuntimeTerminated {
+    let timed_out_attempt = timed_out_attempt(live).map(str::to_owned);
+    let phase = if timed_out_attempt.is_some() {
+        "error"
+    } else {
+        "stopped"
+    };
+    let reason = if timed_out_attempt.is_some() {
+        "OpenShell reports a startup timeout. Cleanup finished and no restart is scheduled."
+    } else if runtime_code(live) == Code::RuntimeTerminated {
         "OpenShell reports a terminated supervisor and no scheduled restart."
     } else {
         "OpenShell reports a stopped sandbox and no scheduled restart. Check that the stop was not intentional."
     };
     Item::compared(
         subject,
-        compare(&json!({"phase":"ready"}), &json!({"phase":"stopped"})),
+        compare(&json!({"phase":"ready"}), &json!({"phase":phase})),
         Some(reason.to_owned()),
     )
     .with_action(Action::StartSandbox {
+        timed_out_attempt,
         workspace: workspace.to_owned(),
         name: name.to_owned(),
         id: metadata.id.clone(),
@@ -1400,8 +1423,14 @@ fn start_item(live: &proto::Sandbox, workspace: &str, name: &str) -> Item {
 
 // A status observation alone can advance the resource version while an earlier
 // sandbox starts. Compare the admitted spec and identity as well as the phase.
-fn verify_stopped(live: &proto::Sandbox, id: &str, spec: &proto::SandboxSpec) -> Result<()> {
+fn verify_stopped(
+    live: &proto::Sandbox,
+    id: &str,
+    spec: &proto::SandboxSpec,
+    expected_attempt: Option<&str>,
+) -> Result<()> {
     if !lost_runtime(live)
+        || timed_out_attempt(live) != expected_attempt
         || live.spec.as_ref() != Some(spec)
         || live.metadata.as_ref().is_none_or(|meta| meta.id != id)
     {
@@ -1429,6 +1458,55 @@ mod tests {
     }
 
     #[test]
+    fn timeout_requires_the_same_completed_attempt_and_no_pending_work() {
+        let mut live = stopped();
+        let status = live.status.as_mut().unwrap();
+        status.set_phase(proto::SandboxPhase::Error);
+        let data = status.provisioning.get_or_insert_default();
+        data.attempt_id = "first".to_owned();
+        data.timeout_time = Some(Default::default());
+        assert!(!lost_runtime(&live));
+        live.status
+            .as_mut()
+            .unwrap()
+            .provisioning
+            .as_mut()
+            .unwrap()
+            .cleanup_completed_time = Some(Default::default());
+        assert!(lost_runtime(&live));
+        assert_eq!(runtime_code(&live), Code::StartupTimedOut);
+        let Some(Action::StartSandbox {
+            id,
+            spec,
+            timed_out_attempt,
+            ..
+        }) = start_item(&live, "workspace", "service").action
+        else {
+            panic!("missing retry")
+        };
+        assert_eq!(timed_out_attempt.as_deref(), Some("first"));
+        verify_stopped(&live, &id, &spec, timed_out_attempt.as_deref()).unwrap();
+        assert!(verify_stopped(&live, &id, &spec, None).is_err());
+        assert!(verify_stopped(&live, &id, &spec, Some("other")).is_err());
+        live.status
+            .as_mut()
+            .unwrap()
+            .provisioning
+            .as_mut()
+            .unwrap()
+            .driver_operation_pending = true;
+        assert!(!lost_runtime(&live));
+        let status = live.status.as_mut().unwrap();
+        status
+            .provisioning
+            .as_mut()
+            .unwrap()
+            .driver_operation_pending = false;
+        status.next_restart_time = Some(Default::default());
+        assert!(!lost_runtime(&live));
+    }
+
+    #[test]
     fn recovery_checks_identity_configuration_and_phase_while_allowing_observations() {
         let mut live = stopped();
         assert!(lost_runtime(&live));
@@ -1437,16 +1515,16 @@ mod tests {
             panic!("missing start")
         };
         live.metadata.as_mut().unwrap().resource_version += 1;
-        verify_stopped(&live, &id, &spec).unwrap();
-        assert!(verify_stopped(&live, "another", &spec).is_err());
+        verify_stopped(&live, &id, &spec, None).unwrap();
+        assert!(verify_stopped(&live, "another", &spec, None).is_err());
         live.spec.as_mut().unwrap().command.push("changed".into());
-        assert!(verify_stopped(&live, &id, &spec).is_err());
+        assert!(verify_stopped(&live, &id, &spec, None).is_err());
         live.spec = Some(*spec.clone());
         live.status
             .as_mut()
             .unwrap()
             .set_phase(proto::SandboxPhase::Ready);
-        assert!(verify_stopped(&live, &id, &spec).is_err());
+        assert!(verify_stopped(&live, &id, &spec, None).is_err());
         assert_eq!(runtime_code(&live), Code::Ok);
     }
 

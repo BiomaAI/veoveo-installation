@@ -211,13 +211,14 @@ async fn execute(inputs: &Inputs, connections: &mut Connections, action: &Action
                 .await
         }
         Action::StartSandbox {
+            timed_out_attempt,
             workspace,
             name,
             id,
             spec,
         } => {
             gateway(connections)?
-                .start_stopped(workspace, name, id, spec)
+                .start_stopped(workspace, name, id, spec, timed_out_attempt.as_deref())
                 .await?;
             after_sandbox(inputs, workspace, name).await
         }
@@ -388,6 +389,7 @@ mod tests {
                     },
                 )
                 .with_action(Action::StartSandbox {
+                    timed_out_attempt: None,
                     workspace: "installation".into(),
                     name: "fixture".into(),
                     id: "id".into(),

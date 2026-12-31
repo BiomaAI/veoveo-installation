@@ -94,6 +94,11 @@ named steps of `installation.toml`.
 For a platform sandbox that failed to return after a host outage, first check
 `doctor`. It reads the gateway's sandbox phase independently of the application's
 Kubernetes pod. Inspect `plan --step <name>` and confirm the workload should run.
+A startup timeout can also leave a sandbox without a scheduled restart.
+When OpenShell confirms cleanup of that specific attempt, a fresh plan
+offers the same explicit start. Pending operations and other errors are
+ineligible. Review the gateway diagnostics before recovery.
+
 If the only proposed actions are starts, use
 `apply --step <name> --start-stopped`. This mode keeps the sandbox, services and
 claims and refuses any other change. It leaves suspended workloads, pending

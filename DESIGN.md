@@ -685,6 +685,17 @@ StartSandbox on the existing sandbox. It preserves claims, services, policy
 and identity, waits for readiness, and runs the usual application checks.
 OpenShell retains ownership of scheduled retries, transitions and suspension.
 
+A declared, matching always-restart sandbox may also be stranded after
+image preparation or initial supervisor startup timed out. Plan and
+preflight report this separately. The same explicit scoped recovery can
+request StartSandbox only after the gateway records timeout and completed
+cleanup for one identified attempt, with no pending driver operation,
+retry or process result. Recheck that attempt, phase, sandbox ID and
+specification immediately before the request. A changed attempt, another
+error, incomplete cleanup or gateway refusal permits no replacement or
+alternate start. Exercise the positive case and each refusal, then verify
+the gateway phase, the service and an empty follow-up plan.
+
 The tunnel preserves public signed S3 bytes and uses verified TLS to native Services.
 Native controllers, readiness/restarts and application retry/reconnect handle
 recovery; there is no custom startup DAG or proxy. Lore reads Hub's OIDC discovery at
