@@ -14,7 +14,7 @@
     {
       "name": "veoveo-mcp-console",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-console",
-      "revision": "0ec846a33e1412efbceb44febf898c0c4f8c8f87"
+      "revision": "c4a96e251b4eef074f527c3ce4a8d92a8c2795d3"
     },
     {
       "name": "veoveo-mcp-artifact",
@@ -50,7 +50,7 @@
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:e6da3c4ea5fabf4bfb4cd35df23825ace944f8a9bfe0f70b3929fa3ce9241438",
     "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:aa3cdacf820144667cbededa705ef70a47c0e1ae3916bf976578cfc6ac43aa64",
-    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:87ceb4ee88be11cdb0a1129aa93a4e2e4ada2e362a355c8f2a862145b27041ff",
+    "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:457b3460563ae0499704da51e8ec16c410c0674972d9ae0c573fb37de5107384",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:50703a697a0b89518bbbfddf9dda85e7444958da7f7be7c420872f080b29f37d",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",
     "file-viewer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/file-viewer@sha256:cacc2cf8e021aaa2ce1a88a0908832148a584ed0c80aa4ba9cfdc614e58401cf",
