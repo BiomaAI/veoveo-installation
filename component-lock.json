@@ -49,7 +49,7 @@
   ],
   "images": {
     "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:e6da3c4ea5fabf4bfb4cd35df23825ace944f8a9bfe0f70b3929fa3ce9241438",
-    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:7f105c8e68d821b5ef6e1af571ee196a4a419d36360c2d1517bf10a01e68c2d1",
+    "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:d1682aeeac9c71940443311cedfb9795fa0defb3ca52a68485af146d24a72b8d",
     "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:457b3460563ae0499704da51e8ec16c410c0674972d9ae0c573fb37de5107384",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:50703a697a0b89518bbbfddf9dda85e7444958da7f7be7c420872f080b29f37d",
     "factory": "registry.veoveo-system.svc.cluster.local:5000/veoveo/factory@sha256:3c38acc263f0fefdc8d0ccfb14ca3655bedd0a25e5a5912c633846ef600b2ab4",

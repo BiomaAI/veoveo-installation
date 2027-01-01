@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-OpenCode clears saved tools and skills when a server refuses your sign-in.
-Other connections stay available. Reconnect after access returns to see the server’s current tools, instructions and skills."""
+OpenCode makes fewer requests when MCP tools and skills change together.
+It checks again if a server changes its list during a refresh."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
