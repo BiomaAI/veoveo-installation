@@ -8,6 +8,10 @@ verbatim, and the installer (`installer/`) is the template's but for its reposit
 from the template. The deployed component lock is updated only after the installer
 applies the reviewed change.
 
+Bioma takes the Computer's OpenCode 2.7 package selection and model catalog
+from [template commit c3cbc2a](https://github.com/VeoveoAI/veoveo-template-installation/commit/c3cbc2a30be96bf92c991caec08035f0350fc777).
+The installation retains its existing provider bindings and default model.
+
 Bioma also adopts [template commit 0169301](https://github.com/VeoveoAI/veoveo-template-installation/commit/01693017f2099e3088751ff816fdf81cf78b1a48)
 to recover a declared sandbox after OpenShell confirms that cleanup of
 the same timed-out startup attempt is complete.

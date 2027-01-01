@@ -34,21 +34,16 @@ deployment acceptance.
   `/usr/local/bin/veoveo` with embedded Lore, which the Computer template mounts read-only
   beside Lore and the lock names the same way. The Computer image links
   `/usr/local/bin/veoveo` to the mounted executable for login shells.
-- OpenCode: source commit `e3dd1a161397501c8414a61ecce3bc289b2c27e4` of the VeoveoAI fork,
-  including runtime base paths, trusted-local-proxy admission, mount-scoped browser caches
-  and online-only UI, mounted-router navigation, route-relative titlebar history, and MCP
-  Skills (skills of connected servers, loaded on demand with their origin, approval for
-  those not in `mcp.servers.hub.skills.approved`, and a gate before code runs while one is
-  active). `opencode.json` approves `skill://` for the configured Hub server only. Other
-  configured servers remain subject to source and per-command approval.
-  The earlier Linux reference image digest was
-  `sha256:12c2ba83bd6f3dea715d1f8ab25ee20dd81dfb8145868f9a193f73cb4ce695d4`.
-  Both fresh owner homepages render. Direct mounted Settings, Back to app,
-  New session and browser Back/Forward retain the Computer prefix. The final
-  bounded exact-model acceptance passed; see the dated
-  [qualification record](../kubernetes/README.md#reference-qualification-checkpoint--2026-10-20). Use the final reviewed native
-  platform package directory, with
-  `bin/opencode`; an earlier prefix-only package does not contain all these changes.
+- OpenCode comes from [the maintained fork](https://github.com/VeoveoAI/opencode/commit/8ba609f45c2837fb2f9d44aa90bf286692db2f12)
+  at `8ba609f45c2837fb2f9d44aa90bf286692db2f12` on `main` (version `2.7.0-veoveo.2`).
+  Build Rune Web before packaging the CLI and pass the directory containing
+  `bin/opencode` to the image build. The hosted app uses the trusted loopback
+  proxy, preserves its mount in navigation and isolates browser storage by mount.
+  Lore owns file history. Incomplete MCP discovery keeps usable entries and
+  reports missing coverage. A failed refresh after a tool change withdraws
+  obsolete tools. The configured Hub's `skill://` approval is specific to that
+  server. Unapproved sources require a versioned load decision and a separate
+  decision for each command while their content remains in context.
 - n8n: the `computer` target of
   [veoveo-mcp-n8n's Dockerfile](https://github.com/VeoveoAI/veoveo-mcp-n8n/blob/main/Dockerfile)
   at the revision the lock names, built with that Dockerfile's `N8N_IMAGE`, the n8n

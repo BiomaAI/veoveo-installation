@@ -27,6 +27,8 @@
       "settings": {"apiKey": "{env:ANTHROPIC_API_KEY}"},
       "models": {
         "claude-fable-5": {"disabled": true},
+        "claude-fable-5-2": {"disabled": true},
+        "claude-fable-5-2-fast": {"disabled": true},
         "claude-haiku-4-5": {"disabled": true},
         "claude-haiku-4-5-20251001": {"disabled": true},
         "claude-opus-4-5": {"disabled": true},
@@ -35,10 +37,12 @@
         "claude-opus-4-7": {"disabled": true},
         "claude-opus-4-8": {"disabled": true},
         "claude-opus-5": {"disabled": true},
+        "claude-opus-5-6": {"disabled": true},
         "claude-sonnet-4-5": {"disabled": true},
         "claude-sonnet-4-5-20250929": {"disabled": true},
         "claude-sonnet-4-6": {"disabled": true},
         "claude-sonnet-5": {"disabled": true},
+        "claude-sonnet-5-6": {"disabled": true},
         "claude-opus-4-8-fast": {"disabled": true},
         "claude-opus-5-fast": {"disabled": true},
         "claude-opus-5-5-fast": {"disabled": true}
