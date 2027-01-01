@@ -19,7 +19,7 @@
     {
       "name": "veoveo-mcp-artifact",
       "repository": "https://github.com/VeoveoAI/veoveo-mcp-artifact",
-      "revision": "ea09fb74f5d2765f0c2aea3ff1bbc51498f69ed9"
+      "revision": "042a88c35de8c5868a9060126e49b8e4103b6225"
     },
     {
       "name": "veoveo-mcp-media",
@@ -48,7 +48,7 @@
     }
   ],
   "images": {
-    "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:7fb11f06a4609cf36fe6652ab072d4d3301814747460656c10594b9a24f2fca4",
+    "artifact": "registry.veoveo-system.svc.cluster.local:5000/veoveo/artifact@sha256:fcae70ad3196cc76cf120d0767eaf1d40813e78f75be182310ce346609ca250f",
     "computer": "registry.veoveo-system.svc.cluster.local:5000/veoveo/computer@sha256:d1682aeeac9c71940443311cedfb9795fa0defb3ca52a68485af146d24a72b8d",
     "console": "registry.veoveo-system.svc.cluster.local:5000/veoveo/console@sha256:457b3460563ae0499704da51e8ec16c410c0674972d9ae0c573fb37de5107384",
     "embedding": "registry.veoveo-system.svc.cluster.local:5000/veoveo/embedding@sha256:50703a697a0b89518bbbfddf9dda85e7444958da7f7be7c420872f080b29f37d",
