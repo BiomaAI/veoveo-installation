@@ -159,9 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-The Veoveo CLI checks the exact program and linked content when you wait for Factory.
-OpenCode makes fewer requests when MCP tools and skills change together.
-It checks again if a server changes its list during a refresh."""
+OpenCode checks the current tool list when it reconnects.
+If a server stops offering a tool, OpenCode stops sending calls to it. Other available tools keep working."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
