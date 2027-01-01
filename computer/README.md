@@ -34,16 +34,18 @@ deployment acceptance.
   `/usr/local/bin/veoveo` with embedded Lore, which the Computer template mounts read-only
   beside Lore and the lock names the same way. The Computer image links
   `/usr/local/bin/veoveo` to the mounted executable for login shells.
-- OpenCode comes from [the maintained fork](https://github.com/VeoveoAI/opencode/commit/0f082f8d91fdad24e00023da7632ccacda100399)
-  at `0f082f8d91fdad24e00023da7632ccacda100399` on `main` (version `2.7.0-veoveo.4`).
+- OpenCode comes from [the maintained fork](https://github.com/VeoveoAI/opencode/commit/a9c0b541113dfd8bde92a9f439201470b80b8e15)
+  at `a9c0b541113dfd8bde92a9f439201470b80b8e15` on `main` (version `2.7.0-veoveo.5`).
   Build Rune Web before packaging the CLI and pass the directory containing
   `bin/opencode` to the image build. The hosted app uses the trusted loopback
   proxy, preserves its mount in navigation and isolates browser storage by mount.
   Lore owns file history. Incomplete MCP discovery keeps usable entries and
   reports missing coverage across shared connections. Partial resource catalogs
   indicate missing coverage and exclude withdrawn entries. A failed refresh
-  after a tool change withdraws
-  obsolete tools. The configured Hub's `skill://` approval is specific to that
+  after a tool change withdraws obsolete tools. When a server refuses the
+  connection credential, OpenCode removes that connection’s tools, instructions
+  and skills from both the active catalog and its saved listing.
+  The configured Hub's `skill://` approval is specific to that
   server. Unapproved sources require a versioned load decision and a separate
   decision for each command while their content remains in context.
 - n8n: the `computer` target of

@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-OpenCode 2.7 brings a new web interface.
-Copy and Fork stay in the session menu. Lore handles file history. OpenCode now warns each connected project when MCP discovery is incomplete. Available tools keep working. A partial resource list keeps the entries it could verify and drops those that were withdrawn."""
+OpenCode clears saved tools and skills when a server refuses your sign-in.
+Other connections stay available. Reconnect after access returns to see the server’s current tools, instructions and skills."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
