@@ -93,9 +93,10 @@ and TLS from the installation's own PostgreSQL CA. No operator. Build
 [local registry](#logs-image-builder-and-registry) (the installer applies that registry
 in an earlier step; the node's entry comes first), and put its digest in the lock as
 `postgres`, from which the installer fills `postgres.yaml`'s image. Verify the image's
-postgres UID/GID; the sample uses Debian's `999:999`. This image supplies PostgreSQL
-`18.6`, vector `0.8.7` and PostGIS `3.6.4`. Do not replace it with a plain image
-that omits the application extensions.
+postgres UID/GID. The sample uses Debian's `999:999`. Check the running
+PostgreSQL server, pgvector and PostGIS against the [image pins](../postgres/Dockerfile)
+using the [extension checks](../postgres/README.md). A plain PostgreSQL image
+lacks the required extensions.
 
 The installer's `postgres` step applies `postgres.yaml` with the
 `veoveo-postgres-initdb` ConfigMap, which it builds from the three scripts below, and

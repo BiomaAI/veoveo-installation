@@ -77,6 +77,17 @@ and extension objects are not modified.
 
 Validate both fresh initialization and explicit existing-database application on
 Linux ARM64 and AMD64, including rerunning enablement and confirming service-role
-verification leaves no `_extension_verification` table or indexes behind. Read back
-`pg_extension` versions and `postgres --version`; the PostgreSQL server must remain
-18.6. Source builds/checks and runtime rollout are separate receipts.
+verification leaves no `_extension_verification` table or indexes behind. Compare
+`postgres --version` in the running container and the following read in the
+application database with the [image pins](Dockerfile).
+
+```sql
+SHOW server_version;
+SELECT extname, extversion
+FROM pg_extension
+WHERE extname IN ('postgis', 'vector')
+ORDER BY extname;
+```
+
+Require both extension rows and matching server versions. Record build checks
+and running database results separately.
