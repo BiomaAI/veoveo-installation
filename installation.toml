@@ -159,8 +159,8 @@ image = "computer"
 driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
-Edit the selected n8n workflow link and branch.
-The editor checks the link and your local checkout before saving. If the link changed, your existing work stays in place. You can still open healthy links while others are unavailable."""
+OpenCode 2.7 brings a new web interface.
+Copy and Fork stay in the session menu. Lore handles file history. When a tool list is incomplete, OpenCode reports the gap and keeps available tools working."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
