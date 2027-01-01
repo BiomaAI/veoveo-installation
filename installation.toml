@@ -160,7 +160,7 @@ driver_config = "kubernetes/computer-driver-config.json"
 environment = { SSL_CERT_DIR = "/etc/ssl/certs", VEOVEO_LORE_REMOTE = "grpcs://lore.veoveo-system.svc.cluster.local:41337", VEOVEO_CLI_HUB = "https://veoveo.bioma.ai", VEOVEO_CLI_PROFILE = "computer", VEOVEO_CLI_BEARER_ENV = "COMPUTER_HUB_REFERENCE" }
 release_note = """
 OpenCode 2.7 brings a new web interface.
-Copy and Fork stay in the session menu. Lore handles file history. When a tool list is incomplete, OpenCode reports the gap and keeps available tools working."""
+Copy and Fork stay in the session menu. Lore handles file history. OpenCode now warns each connected project when MCP discovery is incomplete. Available tools keep working, and the warning clears when discovery recovers."""
 [[step.template]]
 workspace = "installation"
 name = "factory-v1"
